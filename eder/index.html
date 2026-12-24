@@ -69,7 +69,7 @@ figcaption{font:400 22px/1.2 "Great Vibes",cursive;text-align:center;padding:8px
 .tree .st{fill:var(--gold);filter:drop-shadow(0 0 8px rgba(246,197,96,.9));animation:tw 1.2s infinite alternate}
 .orn circle{opacity:0;animation:on .5s forwards,twk 1.4s infinite alternate}
 @keyframes on{to{opacity:1}}@keyframes twk{from{filter:brightness(.8)}to{filter:brightness(1.6) drop-shadow(0 0 4px currentColor)}}
-.voice{display:flex;align-items:center;gap:14px;background:rgba(246,197,96,.1);border:1px solid rgba(246,197,96,.4);border-radius:18px;padding:14px;margin:4px 0 18px}
+.voice{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;background:rgba(246,197,96,.1);border:1px solid rgba(246,197,96,.4);border-radius:18px;padding:14px;margin:4px 0 18px}
 .play{flex:none;width:58px;height:58px;padding:0;border-radius:50%;font-size:22px;display:grid;place-items:center;animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(246,197,96,.6)}100%{box-shadow:0 0 0 18px rgba(246,197,96,0)}}
 .vt{flex:1}.vt b{display:block;font-weight:600;font-size:16px}.vt small{color:var(--soft);font-size:13px}
@@ -89,8 +89,8 @@ figcaption{font:400 22px/1.2 "Great Vibes",cursive;text-align:center;padding:8px
 .st small{color:#1db954;font-size:13px;font-weight:600}.st b{font-size:18px}.st span{color:#b3b3b3;font-size:14px}
 .sp{flex:none;margin-left:auto;background:#1db954;color:#000;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px}
 .spot{margin:18px 0 8px}.spot small{display:block;color:var(--gold);font-size:13px;font-weight:600;margin:0 2px 8px}.spot iframe{display:block;border:0;border-radius:12px}
-.ph canvas.scratch{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:auto;touch-action:none;cursor:grab;transition:opacity .6s;border-radius:3px}
-.ph canvas.scratch:focus-visible{outline:3px solid #fff;outline-offset:2px}
+canvas.scratch{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:auto;touch-action:none;cursor:grab;transition:opacity .6s;border-radius:3px}
+canvas.scratch:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .credit{font-size:13px;color:var(--soft);text-align:center;margin:16px 0 0;opacity:.8}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -157,7 +157,7 @@ figcaption{font:400 22px/1.2 "Great Vibes",cursive;text-align:center;padding:8px
 const NOME = "Éder, Priscila e família";
 /* foto: nome do arquivo ao lado da página (ex.: "foto.jpg"); vazio = espaço reservado */
 const FOTO = "foto.jpg";
-const DE = "Johnny";
+const DE = "Johnny e família";
 /* foto da família do Johnny: nome do arquivo ao lado da página (ex.: "familia.jpg"); vazio = espaço reservado */
 const FOTO_FAMILIA = "familia-natal.jpg";
 /* mensagem de voz: nome do arquivo ao lado da página (ex.: "voz.mp3"); vazio = em breve */
@@ -279,28 +279,31 @@ mute.addEventListener("click", () => { startMusic(); music.on = !music.on; mute.
 /* quando a pessoa toca no player do Spotify, a Noite Feliz para */
 addEventListener("blur", () => setTimeout(() => { if (document.activeElement === $("spot") && music.on) $("mute").click(); }, 0));
 
-/* ---- raspadinha na foto da família ---- */
-{
-  const ph = $("famfoto"), sc2 = document.createElement("canvas"), g = sc2.getContext("2d");
-  sc2.className = "scratch"; sc2.tabIndex = 0; sc2.setAttribute("role", "button"); sc2.setAttribute("aria-label", "Raspe para revelar a foto da família"); ph.appendChild(sc2);
+/* ---- raspadinhas: foto da família, mensagem de voz e a foto ou vídeo de vocês ---- */
+function makeScratch(host, title, sub) {
+  if (!host) return;
+  const sc2 = document.createElement("canvas"), g = sc2.getContext("2d");
+  sc2.className = "scratch"; sc2.tabIndex = 0; sc2.setAttribute("role", "button"); sc2.setAttribute("aria-label", "Raspe para revelar: " + sub); host.appendChild(sc2);
   const dpr = Math.min(devicePixelRatio || 1, 2); let started = false, done = false, down = false, last = null, moves = 0;
   function paint() {
-    if (done || started) return; const w = ph.clientWidth, h = ph.clientHeight; if (!w || !h) return;
+    if (done || started) return; const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    const b = Math.min(w, h * 1.4);
     sc2.width = w * dpr; sc2.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = "source-over";
     const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#f8da8a"); gr.addColorStop(.5, "#e3aa3c"); gr.addColorStop(1, "#c4831b");
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "rgba(255,255,255,.5)"; g.font = Math.round(w / 9) + "px serif";
-    for (let i = 0; i < 16; i++) g.fillText("❄", ((i * 37) % 100) / 100 * w, ((i * 61 + 7) % 100) / 100 * h);
-    g.fillStyle = "#8a1424"; g.font = "600 " + Math.round(w / 9) + "px Outfit, sans-serif"; g.fillText("Raspe aqui", w / 2, h / 2 - w / 14);
-    g.font = "400 " + Math.round(w / 17) + "px Outfit, sans-serif"; g.fillText("uma surpresa da nossa família", w / 2, h / 2 + w / 14);
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "rgba(255,255,255,.5)"; g.font = Math.round(b / 9) + "px serif";
+    const n = Math.max(6, Math.round(w * h / 9000));
+    for (let i = 0; i < n; i++) g.fillText("❄", ((i * 37) % 100) / 100 * w, ((i * 61 + 7) % 100) / 100 * h);
+    g.fillStyle = "#8a1424"; g.font = "600 " + Math.round(b / 9) + "px Outfit, sans-serif"; g.fillText(title, w / 2, h / 2 - b / 14);
+    g.font = "400 " + Math.max(13, Math.round(b / 17)) + "px Outfit, sans-serif"; g.fillText(sub, w / 2, h / 2 + b / 14);
   }
-  const ro2 = new ResizeObserver(paint); ro2.observe(ph);
+  new ResizeObserver(paint).observe(host);
   const pt = e => { const r = sc2.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   function reveal() { if (done) return; done = true; sc2.style.opacity = 0; setTimeout(() => sc2.remove(), 700); confetti(); }
-  function check() { const d = g.getImageData(0, 0, sc2.width, sc2.height).data; let c = 0, n = 0;
-    for (let i = 3; i < d.length; i += 64) { n++; if (d[i] < 128) c++; } if (n && c / n > .6) reveal(); }
+  function check() { const d = g.getImageData(0, 0, sc2.width, sc2.height).data; let c = 0, k = 0;
+    for (let i = 3; i < d.length; i += 64) { k++; if (d[i] < 128) c++; } if (k && c / k > .6) reveal(); }
   function scratch(e) { if (!down || done) return; e.preventDefault(); const p = pt(e), a = last || p;
-    g.globalCompositeOperation = "destination-out"; g.lineWidth = ph.clientWidth / 6; g.lineCap = g.lineJoin = "round";
+    g.globalCompositeOperation = "destination-out"; g.lineWidth = Math.max(28, Math.min(host.clientWidth, host.clientHeight * 1.4) / 6); g.lineCap = g.lineJoin = "round";
     g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(p[0] + .1, p[1]); g.stroke(); last = p; if (++moves % 10 === 0) check(); }
   sc2.addEventListener("pointerdown", e => { started = true; down = true; last = null; try { sc2.setPointerCapture(e.pointerId); } catch (x) {} scratch(e); });
   sc2.addEventListener("pointermove", scratch);
@@ -308,6 +311,10 @@ addEventListener("blur", () => setTimeout(() => { if (document.activeElement ===
   sc2.addEventListener("pointercancel", () => { down = false; });
   sc2.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); } });
 }
+makeScratch($("voice"), "Raspe aqui", "pra ouvir a mensagem do Johnny");
+makeScratch($("famfoto"), "Raspe aqui", "uma surpresa da nossa família");
+makeScratch($("foto"), "Raspe aqui", "uma foto de vocês");
+makeScratch($("vwrap"), "Raspe aqui", "pra ver o nosso vídeo");
 
 /* manter etapa se a página recarregar */
 const h = window.claude?.hot;
