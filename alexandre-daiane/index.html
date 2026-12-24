@@ -296,8 +296,8 @@ if(AUDIO)aud.src=AUDIO;else $("vs").textContent="Mensagem de voz chegando em bre
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 $("play").addEventListener("click",async()=>{if(!AUDIO)return;
   try{if(aud.paused){await aud.play()}else aud.pause()}catch(err){$("vs").textContent="Não deu pra tocar o áudio aqui"}});
-aud.addEventListener("play",()=>{duckMusic(true);$("voice").classList.add("on");$("pi").textContent="❚❚"});
-aud.addEventListener("pause",()=>{duckMusic(false);$("voice").classList.remove("on");$("pi").textContent="▶"});
+aud.addEventListener("play",()=>{softMusic(true);$("voice").classList.add("on");$("pi").textContent="❚❚"});
+aud.addEventListener("pause",()=>{softMusic(false);$("voice").classList.remove("on");$("pi").textContent="▶"});
 aud.addEventListener("timeupdate",()=>{if(aud.duration)$("vs").textContent=fmt(aud.currentTime)+" / "+fmt(aud.duration)});
 aud.addEventListener("ended",()=>{$("vs").textContent="Toquem pra ouvir de novo"});
 
@@ -386,10 +386,12 @@ $("boom").addEventListener("click", () => { chime(); for (let i = 0; i < 6; i++)
 
 /* ---- música de fundo: Christmas Village, de Aaron Kenny (arquivo já com volume baixo) ---- */
 const MUSICA = "musica.mp3";
-const music = {el: null, on: true, duck: false};
-function level() { const el = music.el; if (!el) return; if (music.on && !music.duck) el.play().catch(() => {}); else el.pause(); }
+const music = {el: null, on: true, duck: false, soft: false};
+function level() { const el = music.el; if (!el) return; el.volume = music.soft ? .3 : 1; if (music.on && !music.duck) el.play().catch(() => {}); else el.pause(); }
 function startMusic() { if (!MUSICA || music.el) return; music.el = new Audio(MUSICA); music.el.loop = true; music.el.preload = "auto"; level(); }
 function duckMusic(on) { music.duck = on; level(); }
+/* com a voz tocando, a música continua bem baixinha por trás */
+function softMusic(on) { music.soft = on; level(); }
 for (const ev of ["click", "touchend"]) addEventListener(ev, startMusic, {once: true, capture: true});
 const mute = $("mute");
 if (!MUSICA) mute.hidden = true;
