@@ -526,7 +526,7 @@ makeScratch($("foto"), "Raspe aqui", "uma foto de vocês");
 makeScratch($("vwrap"), "Raspe aqui", "pra ver o nosso vídeo");
 
 /* ---- respostas: assinar o cartão e gravar um recado. A página não guarda nada: o arquivo vai pelo WhatsApp de quem responde ---- */
-const SALVAR_URL = ""; /* link /exec do Apps Script do Johnny (Google Drive); vazio = vai pelo WhatsApp */
+const SALVAR_URL = "https://script.google.com/macros/s/AKfycbxEDs0k8mG3T5LlE_9uVtf-UBpePEVUMQIxavheIQxm0ZSJz4eDf9u26jENuuKmj9mCAA/exec"; /* link /exec do Apps Script do Johnny (Google Drive); vazio = vai pelo WhatsApp */
 const TXT_ASS = "Oi, Johnny! Assinei seu cartão de Natal 🎄 Feliz Natal pra vocês!";
 const TXT_REC = "Oi, Johnny! Gravei um recado pra vocês 🎄 Feliz Natal!";
 async function sendFile(file, text, stat) {
