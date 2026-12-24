@@ -314,7 +314,6 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
         <audio id="rplay" controls hidden></audio>
         <div class="row" id="rrow" hidden><button class="ghost" id="ragain">Gravar de novo</button></div>
         <p class="status" id="rstat" role="status"></p>
-        <label class="sendname">Antes de enviar, seu nome:<input id="sname" maxlength="40" placeholder="Seu nome" autocomplete="name"></label>
         <div class="sendall"><button id="sendall">Enviar</button><button class="ghost" id="sendzap">Enviar pelo WhatsApp</button></div>
         <p class="status" id="sendstat" role="status"></p>
       </section>
@@ -564,7 +563,6 @@ const TXT_BOTH = "Oi, Johnny! Assinei seu cartão e gravei um recado pra vocês 
 async function sendAll(zap) {
   const stat = $("sendstat");
   stat.textContent = "Preparando...";
-  if (!$("sname").value.trim()) { stat.textContent = "Escreva seu nome antes de enviar."; $("sname").focus(); return; }
   const files = [await getSignFile(), getRecFile()].filter(Boolean);
   if (!files.length) { stat.textContent = "Assine o cartão ou grave um recado antes de enviar."; return; }
   const text = files.length > 1 ? TXT_BOTH : files[0].type.startsWith("audio") ? TXT_REC : TXT_ASS;
@@ -591,8 +589,7 @@ async function sendAll(zap) {
   } catch (e) { stat.textContent = "Não deu pra enviar daqui. Abra o cartão no navegador do celular e tente de novo."; }
 }
 let getSignFile = async () => null, getRecFile = () => null;
-const semAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-const fname = kind => semAcento(NOME) + "_" + (semAcento($("sname").value.trim()) || "sem-nome") + "_" + kind;
+const fname = kind => "Alexandre-e-Daiane_" + kind; /* o Drive põe a data e a hora na frente */
 {
   const pad = $("spad"), pg = pad.getContext("2d"); let signed = false, down = false, last = null;
   const fit = () => { if (signed) return; const r = pad.getBoundingClientRect(); if (!r.width) return; const d = Math.min(devicePixelRatio || 1, 2);
@@ -615,7 +612,7 @@ const fname = kind => semAcento(NOME) + "_" + (semAcento($("sname").value.trim()
     const msg = $("smsg").value.trim(); if (msg) { g.fillStyle = "#3a2a1c"; g.font = 'italic 46px "IM Fell English", Georgia, serif'; wrap(g, "“" + msg + "”", 800, 540, 1200, 60); }
     const sw = 760, sh = sw * pad.height / pad.width; g.drawImage(pad, 800 - sw / 2, 660, sw, sh);
     g.strokeStyle = "#8a6a4a"; g.lineWidth = 2; g.beginPath(); g.moveTo(420, 660 + sh); g.lineTo(1180, 660 + sh); g.stroke();
-    const name = $("sname").value.trim(); g.fillStyle = "#3a2a1c"; g.font = '44px "IM Fell English", Georgia, serif'; g.fillText((name ? "De " + name + " · " : "") + "Natal de 2026", 800, 660 + sh + 70);
+    g.fillStyle = "#3a2a1c"; g.font = '44px "IM Fell English", Georgia, serif'; g.fillText("Natal de 2026", 800, 660 + sh + 70);
     return c;
   }
   async function jsPDFlib() { if (window.jspdf) return window.jspdf; await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); return window.jspdf; }
