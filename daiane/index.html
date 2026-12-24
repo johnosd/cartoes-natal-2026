@@ -306,7 +306,7 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
         <audio id="rplay" controls hidden></audio>
         <div class="row" id="rrow" hidden><button class="ghost" id="ragain">Gravar de novo</button></div>
         <p class="status" id="rstat" role="status"></p>
-        <div class="sendall"><button id="sendall">Enviar</button><button class="ghost" id="sendzap">Enviar pelo WhatsApp</button></div>
+        <div class="sendall"><button id="sendzap">Enviar pelo WhatsApp</button></div>
         <p class="status" id="sendstat" role="status"></p>
       </section>
       <div class="end"><button id="boom">Soltar os fogos ✨</button><br><button class="ghost replay" id="replay">Ver a abertura de novo</button></div>
@@ -532,7 +532,7 @@ makeScratch($("foto"), "Raspe aqui", "um dia de sol");
 makeScratch($("vwrap"), "Raspe aqui", "pra ver o nosso vídeo");
 
 /* ---- respostas: assinar o cartão e gravar um recado. A página não guarda nada: o arquivo vai pelo WhatsApp de quem responde ---- */
-const SALVAR_URL = "https://script.google.com/macros/s/AKfycbwhSzdBInlcoztw2Su9exFUF-0G9tw80XIaDo7H9DKBrB2oWtm481silIJh9r7cb8XwAA/exec"; /* link /exec do Apps Script do Johnny (Google Drive); vazio = vai pelo WhatsApp */
+const SALVAR_URL = ""; /* cartão da Fernanda: só WhatsApp */
 const TXT_ASS = "Oi, Fernanda! Assinei seu cartão de Natal 🎄 Feliz Natal pra você!";
 const TXT_REC = "Oi, Fernanda! Gravei um recado pra você 🎄 Feliz Natal!";
 const TXT_BOTH = "Oi, Fernanda! Assinei seu cartão e gravei um recado pra você 🎄 Feliz Natal!";
@@ -625,7 +625,7 @@ const fname = kind => "Daiane_" + kind; /* o Drive põe a data e a hora na frent
     return new File([blob], fname("recado") + "." + ext, {type: blob.type}); };
 }
 {
-  $("sendall").addEventListener("click", () => sendAll(false)); $("sendzap").addEventListener("click", () => sendAll(true));
+  $("sendzap").addEventListener("click", () => sendAll(true));
 }
 
 /* ---- a história do cartão: cada parte aparece na ordem, conforme a pessoa rola ---- */
