@@ -106,7 +106,7 @@ body{font-family:"IM Fell English",Georgia,serif;font-size:18px;color:var(--ink)
 h1{font-family:"Pinyon Script",cursive;color:var(--acc);text-shadow:none;font-size:clamp(48px,13vw,78px)}
 .lead,.hint{color:var(--soft)}
 button{font-family:"IM Fell English",Georgia,serif;font-size:18px;font-weight:400;color:var(--paper);background:var(--acc);border:2px solid var(--paper);box-shadow:0 0 0 2px var(--acc),0 6px 16px rgba(60,30,10,.3)}
-.gift{border:0}
+.gift{border:0;--gold:#d4a84a}.tree{--gold:#d4a84a}
 .mute{color:var(--ink);background:rgba(245,236,215,.75);border:1px solid rgba(60,40,20,.4);box-shadow:none}
 .phone{filter:sepia(.5)}
 .card{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;border:2px solid var(--acc);border-radius:6px;padding:40px 22px 28px;margin:10px 8px;box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--grn),0 20px 44px rgba(60,35,15,.4)}
@@ -343,8 +343,8 @@ function makeScratch(host, title, sub) {
     g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "rgba(255,255,255,.5)"; g.font = Math.round(b / 9) + "px serif";
     const n = Math.max(6, Math.round(w * h / 9000));
     for (let i = 0; i < n; i++) g.fillText("❄", ((i * 37) % 100) / 100 * w, ((i * 61 + 7) % 100) / 100 * h);
-    g.fillStyle = "#8a1424"; g.font = "600 " + Math.round(b / 9) + "px Outfit, sans-serif"; g.fillText(title, w / 2, h / 2 - b / 14);
-    g.font = "400 " + Math.max(13, Math.round(b / 17)) + "px Outfit, sans-serif"; g.fillText(sub, w / 2, h / 2 + b / 14);
+    g.fillStyle = "#8a1424"; g.font = "600 " + Math.round(b / 9) + "px 'IM Fell English', Georgia, serif"; g.fillText(title, w / 2, h / 2 - b / 14);
+    g.font = "400 " + Math.max(13, Math.round(b / 17)) + "px 'IM Fell English', Georgia, serif"; g.fillText(sub, w / 2, h / 2 + b / 14);
   }
   new ResizeObserver(paint).observe(host);
   const pt = e => { const r = sc2.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
