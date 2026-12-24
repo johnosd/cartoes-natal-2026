@@ -272,6 +272,10 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
       <div class="postais" aria-hidden="true"><img src="postal1.jpg" alt=""><img src="postal2.jpg" alt=""></div>
       <figure class="fam" style="--r:2deg"><div class="ph" id="famfoto"></div><figcaption>Com carinho, da nossa família</figcaption></figure>
       <figure class="one" style="--r:-2deg"><div class="ph" id="foto"></div><figcaption>você</figcaption></figure>
+      <div class="spot">
+        <small>Uma música de Natal</small>
+        <iframe id="spot" title="Jingle Bell Rock, Glee Cast, no Spotify" src="https://open.spotify.com/embed/track/77GcYr9JP6uvJM0kPa6Nzk?utm_source=generator&amp;theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
       <div class="toys" aria-hidden="true"><svg viewBox="0 0 320 118">
         <path d="M0 108 H320" stroke="#7a5a3a" stroke-width="3"/><g stroke="#7a5a3a" stroke-width="3"><path d="M158 104 v8"/><path d="M174 104 v8"/><path d="M190 104 v8"/><path d="M206 104 v8"/><path d="M222 104 v8"/><path d="M238 104 v8"/><path d="M254 104 v8"/><path d="M270 104 v8"/><path d="M286 104 v8"/><path d="M302 104 v8"/><path d="M318 104 v8"/></g>
         <rect x="8" y="58" width="52" height="46" fill="#b3262e" stroke="#6e0f16"/><rect x="30" y="58" width="8" height="46" fill="#e0b24a"/><rect x="8" y="77" width="52" height="8" fill="#e0b24a"/>
@@ -497,6 +501,7 @@ mute.addEventListener("click", () => { startMusic(); music.on = !music.on; mute.
   mute.setAttribute("aria-label", music.on ? "Desligar música" : "Ligar música"); level(); });
 
 /* quando a pessoa toca no player do Spotify, a Noite Feliz para */
+addEventListener("blur", () => setTimeout(() => { if (document.activeElement === $("spot") && music.on) $("mute").click(); }, 0));
 
 
 /* ---- raspadinhas: foto da família, mensagem de voz e a foto ou vídeo de vocês ---- */
@@ -648,7 +653,7 @@ const fname = kind => "Cartao-geral_" + (semAcento($("sname").value.trim()) || "
     [card.querySelector(".fam"), "Antes de tudo, uma surpresa da nossa família"],
     [FOTO ? fotoFig : (fotoFig && (fotoFig.hidden = true), null), "E aqui, você"],
     [vis($("voice")) ? $("voice") : null, "Agora, dá o play: tem um recado meu"],
-    [vis(music) ? music : null, "E a música que lembra a gente"],
+    [vis(music) ? music : null, "E uma música pra entrar no clima"],
     [vis(vbox) ? vbox : null, "E aquele dia em que a gente cantou junto"],
     [card.querySelector(".postais"), "Do baú de Natal, dois postais antigos"],
     card.querySelector(".toys"),
