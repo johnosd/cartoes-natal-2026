@@ -189,6 +189,9 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
 #rtime{font:18px "IM Fell English",Georgia,serif;color:var(--ink);min-width:3em}
 #rbtn.on{animation:pulse 1.2s infinite}
 #rplay{display:block;width:100%;margin-top:12px}
+.sendname{display:block;text-align:center;margin-top:22px;font:italic 17px "IM Fell English",Georgia,serif;color:var(--soft)}
+.sendname input{display:block;width:100%;max-width:320px;margin:8px auto 0;font:18px "IM Fell English",Georgia,serif;color:var(--ink);background:#fffaf0;border:1px solid var(--acc);border-radius:10px;padding:10px 12px;text-align:center}
+.sendname input:focus{outline:2px solid var(--acc);outline-offset:2px}
 .sendall{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
 .sendall button{min-width:240px}
 </style>
@@ -292,7 +295,6 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
           <svg class="sc-holly" viewBox="0 0 120 80" aria-hidden="true"><use href="#holly" width="120" height="80"/></svg>
           <div class="sc-title">Feliz Natal</div>
           <div class="sc-sub">para Johnny e família</div>
-          <input id="sname" maxlength="40" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome">
           <textarea id="smsg" maxlength="120" rows="2" placeholder="Um recadinho (opcional)" aria-label="Recadinho"></textarea>
           <div class="sc-padwrap"><canvas id="spad" aria-label="Quadro para assinar com o dedo"></canvas><span class="sc-hint" id="shint">Assine aqui com o dedo</span></div>
         </div>
@@ -304,6 +306,7 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
         <audio id="rplay" controls hidden></audio>
         <div class="row" id="rrow" hidden><button class="ghost" id="ragain">Gravar de novo</button></div>
         <p class="status" id="rstat" role="status"></p>
+        <label class="sendname">Antes de enviar, seu nome:<input id="sname" maxlength="40" placeholder="Seu nome" autocomplete="name"></label>
         <div class="sendall"><button id="sendall">Enviar</button><button class="ghost" id="sendzap">Enviar pelo WhatsApp</button></div>
         <p class="status" id="sendstat" role="status"></p>
       </section>
@@ -537,6 +540,7 @@ const TXT_BOTH = "Oi, Johnny! Assinei seu cartão e gravei um recado pra vocês 
 async function sendAll(zap) {
   const stat = $("sendstat");
   stat.textContent = "Preparando...";
+  if (!$("sname").value.trim()) { stat.textContent = "Escreva seu nome antes de enviar."; $("sname").focus(); return; }
   const files = [await getSignFile(), getRecFile()].filter(Boolean);
   if (!files.length) { stat.textContent = "Assine o cartão ou grave um recado antes de enviar."; return; }
   const text = files.length > 1 ? TXT_BOTH : files[0].type.startsWith("audio") ? TXT_REC : TXT_ASS;
@@ -563,6 +567,8 @@ async function sendAll(zap) {
   } catch (e) { stat.textContent = "Não deu pra enviar daqui. Abra o cartão no navegador do celular e tente de novo."; }
 }
 let getSignFile = async () => null, getRecFile = () => null;
+const semAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const fname = kind => semAcento(NOME) + "_" + (semAcento($("sname").value.trim()) || "sem-nome") + "_" + kind;
 {
   const pad = $("spad"), pg = pad.getContext("2d"); let signed = false, down = false, last = null;
   const fit = () => { if (signed) return; const r = pad.getBoundingClientRect(); if (!r.width) return; const d = Math.min(devicePixelRatio || 1, 2);
@@ -592,8 +598,7 @@ let getSignFile = async () => null, getRecFile = () => null;
   getSignFile = async () => {
     if (!signed) return null;
     const c = renderCard();
-    const slug = $("sname").value.trim().normalize("NFD").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
-    const base = "cartao-de-natal-assinado" + (slug ? "-" + slug : "");
+    const base = fname("assinatura");
     let file;
     try { const {jsPDF} = await jsPDFlib(); const pdf = new jsPDF({orientation: "landscape", unit: "mm", format: "a5"}); pdf.addImage(c.toDataURL("image/jpeg", .92), "JPEG", 0, 0, 210, 148); file = new File([pdf.output("blob")], base + ".pdf", {type: "application/pdf"}); }
     catch (e) { const b = await new Promise(r => c.toBlob(r, "image/png")); file = new File([b], base + ".png", {type: "image/png"}); }
@@ -620,7 +625,7 @@ let getSignFile = async () => null, getRecFile = () => null;
   $("ragain").addEventListener("click", startRec);
   $("rplay").addEventListener("play", () => duckMusic(true)); $("rplay").addEventListener("pause", () => duckMusic(false));
   getRecFile = () => { if (!blob) return null; const ext = blob.type.includes("mp4") ? "m4a" : blob.type.includes("ogg") ? "ogg" : "webm";
-    return new File([blob], "recado-de-natal." + ext, {type: blob.type}); };
+    return new File([blob], fname("recado") + "." + ext, {type: blob.type}); };
 }
 {
   $("sendall").addEventListener("click", () => sendAll(false)); $("sendzap").addEventListener("click", () => sendAll(true));
