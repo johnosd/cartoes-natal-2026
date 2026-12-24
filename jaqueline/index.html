@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Feliz Natal, Jaqueline</title>
+<title>Feliz Natal, Jacqueline</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -331,7 +331,7 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
 <script>
 {
 /* ======= EDITE AQUI ======= */
-const NOME = "Jaqueline";
+const NOME = "Jacqueline";
 /* foto: nome do arquivo ao lado da página (ex.: "foto.jpg"); vazio = espaço reservado */
 const FOTO = "foto.jpg";
 const DE = "Johnny e família";
@@ -363,7 +363,7 @@ aud.addEventListener("play",()=>{softMusic(true);$("voice").classList.add("on");
 aud.addEventListener("pause",()=>{softMusic(false);$("voice").classList.remove("on");$("pi").textContent="▶"});
 aud.addEventListener("timeupdate",()=>{if(aud.duration)$("vs").textContent=fmt(aud.currentTime)+" / "+fmt(aud.duration)});
 aud.addEventListener("ended",()=>{$("vs").textContent="Toque pra ouvir de novo"});
-$("foto").innerHTML=FOTO?'<img alt="Johnny, a Jaqueline e amigos" src="'+esc(FOTO)+'">':"<span><b>Foto</b>"+esc(NOME)+"</span>";
+$("foto").innerHTML=FOTO?'<img alt="Johnny, a Jacqueline e amigos" src="'+esc(FOTO)+'">':"<span><b>Foto</b>"+esc(NOME)+"</span>";
 const ORN=[[70,62],[92,70],[56,100],[80,108],[104,98],[44,140],[66,150],[94,146],[118,138],[80,82],[110,124],[50,124]];
 (document.querySelector(".orn") || {}).innerHTML=ORN.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+["#ff4d5e","#f6c560","#8fd3ff","#ffffff"][i%4]+'" style="color:'+["#ff4d5e","#f6c560","#8fd3ff","#ffffff"][i%4]+';animation-delay:'+(1+i*.18)+'s,'+(1+i*.18)+'s"/>').join("");
 if(0)[].map((f, i) => '<figure style="--r:' + (i % 2 ? 2 : -2) + 'deg"><div class="ph">' +
@@ -565,7 +565,7 @@ async function sendAll(zap) {
   } catch (e) { stat.textContent = "Não deu pra enviar daqui. Abra o cartão no navegador do celular e tente de novo."; }
 }
 let getSignFile = async () => null, getRecFile = () => null;
-const fname = kind => "Jaqueline_" + kind; /* o Drive põe a data e a hora na frente */
+const fname = kind => "Jacqueline_" + kind; /* o Drive põe a data e a hora na frente */
 {
   const pad = $("spad"), pg = pad.getContext("2d"); let signed = false, down = false, last = null;
   const fit = () => { if (signed) return; const r = pad.getBoundingClientRect(); if (!r.width) return; const d = Math.min(devicePixelRatio || 1, 2);
