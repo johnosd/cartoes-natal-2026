@@ -92,6 +92,8 @@ figcaption{font:400 22px/1.2 "Great Vibes",cursive;text-align:center;padding:8px
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(246,197,96,.6)}100%{box-shadow:0 0 0 16px rgba(246,197,96,0)}}
 .vid .st small{color:var(--gold)}.vid .st span{color:#d8c6cc}
 .vbtn{flex:none;margin-left:auto;background:var(--gold);color:#1a1206;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px}
+.ph canvas.scratch{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:auto;touch-action:none;cursor:grab;transition:opacity .6s;border-radius:3px}
+.ph canvas.scratch:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -235,7 +237,7 @@ async function start() {
   toGift();
 }
 $("go").addEventListener("click", start);
-addEventListener("pointerdown", e => { if (!e.target.closest("button,.gal")) storm(30); });
+addEventListener("pointerdown", e => { if (!e.target.closest("button,.gal,.scratch")) storm(30); });
 
 /* ---- presente ---- */
 function chime() { try { const A = new (window.AudioContext || window.webkitAudioContext)();
@@ -311,6 +313,36 @@ if (VIDEO_NOSSO) {
   v.addEventListener("play", () => { startMusic(); if (!aud.paused) aud.pause(); duckMusic(true); });
   v.addEventListener("pause", () => { if (aud.paused) duckMusic(false); });
   aud.addEventListener("play", () => { if (!v.paused) v.pause(); });
+}
+
+/* ---- raspadinha na foto da família ---- */
+{
+  const ph = $("famfoto"), sc2 = document.createElement("canvas"), g = sc2.getContext("2d");
+  sc2.className = "scratch"; sc2.tabIndex = 0; sc2.setAttribute("role", "button"); sc2.setAttribute("aria-label", "Raspe para revelar a foto da família"); ph.appendChild(sc2);
+  const dpr = Math.min(devicePixelRatio || 1, 2); let started = false, done = false, down = false, last = null, moves = 0;
+  function paint() {
+    if (done || started) return; const w = ph.clientWidth, h = ph.clientHeight; if (!w || !h) return;
+    sc2.width = w * dpr; sc2.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = "source-over";
+    const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#f8da8a"); gr.addColorStop(.5, "#e3aa3c"); gr.addColorStop(1, "#c4831b");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "rgba(255,255,255,.5)"; g.font = Math.round(w / 9) + "px serif";
+    for (let i = 0; i < 16; i++) g.fillText("❄", ((i * 37) % 100) / 100 * w, ((i * 61 + 7) % 100) / 100 * h);
+    g.fillStyle = "#8a1424"; g.font = "600 " + Math.round(w / 9) + "px Outfit, sans-serif"; g.fillText("Raspe aqui", w / 2, h / 2 - w / 14);
+    g.font = "400 " + Math.round(w / 17) + "px Outfit, sans-serif"; g.fillText("uma surpresa da nossa família", w / 2, h / 2 + w / 14);
+  }
+  const ro2 = new ResizeObserver(paint); ro2.observe(ph);
+  const pt = e => { const r = sc2.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function reveal() { if (done) return; done = true; sc2.style.opacity = 0; setTimeout(() => sc2.remove(), 700); confetti(); }
+  function check() { const d = g.getImageData(0, 0, sc2.width, sc2.height).data; let c = 0, n = 0;
+    for (let i = 3; i < d.length; i += 64) { n++; if (d[i] < 128) c++; } if (n && c / n > .6) reveal(); }
+  function scratch(e) { if (!down || done) return; e.preventDefault(); const p = pt(e), a = last || p;
+    g.globalCompositeOperation = "destination-out"; g.lineWidth = ph.clientWidth / 6; g.lineCap = g.lineJoin = "round";
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(p[0] + .1, p[1]); g.stroke(); last = p; if (++moves % 10 === 0) check(); }
+  sc2.addEventListener("pointerdown", e => { started = true; down = true; last = null; try { sc2.setPointerCapture(e.pointerId); } catch (x) {} scratch(e); });
+  sc2.addEventListener("pointermove", scratch);
+  sc2.addEventListener("pointerup", () => { down = false; check(); });
+  sc2.addEventListener("pointercancel", () => { down = false; });
+  sc2.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); } });
 }
 
 /* manter etapa se a página recarregar */
