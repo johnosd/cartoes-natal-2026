@@ -177,6 +177,22 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
 .ln::before,.ln::after{content:"~";color:#c9a24a;margin:0 8px}
 .sign2{text-align:center;font:400 46px/1.1 "Pinyon Script",cursive;color:var(--acc);margin:4px 0 18px}
 @media(prefers-reduced-motion:reduce){.rv,.msg.rv{opacity:1;transform:none}}
+.chap{margin:6px 0 10px}
+.scard{position:relative;background:#fffaf0;border:3px double #b3262e;outline:1px solid #c9a24a;outline-offset:-11px;padding:20px 20px 16px;text-align:center;box-shadow:0 10px 24px rgba(60,35,15,.3)}
+.sc-holly{display:block;width:90px;height:60px;margin:0 auto}
+.sc-title{font:400 54px/1 "Pinyon Script",cursive;color:#b3262e}
+.sc-sub{font:italic 18px "IM Fell English",Georgia,serif;color:var(--soft);margin:4px 0 10px}
+.scard input,.scard textarea{display:block;width:100%;font:16px "IM Fell English",Georgia,serif;color:var(--ink);background:transparent;border:0;border-bottom:1px dotted #8a6a4a;padding:8px 4px;margin:4px 0;resize:none;text-align:center}
+.scard input:focus,.scard textarea:focus{outline:2px solid var(--acc);outline-offset:2px}
+.sc-padwrap{position:relative;margin-top:12px;height:150px;border:1px dashed #b89a6c;border-radius:4px;background:linear-gradient(transparent 108px,#cdb68c 108px 109px,transparent 109px)}
+#spad{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sc-hint{position:absolute;left:0;right:0;bottom:8px;font:italic 15px "IM Fell English",Georgia,serif;color:#a08a6a;pointer-events:none}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.status{text-align:center;font:italic 16px "IM Fell English",Georgia,serif;color:var(--soft);min-height:1.4em;margin:8px 0 0}
+.recui{display:flex;align-items:center;justify-content:center;gap:16px;background:#efe3c8;border:1px solid var(--acc);border-radius:14px;padding:14px}
+#rtime{font:18px "IM Fell English",Georgia,serif;color:var(--ink);min-width:3em}
+#rbtn.on{animation:pulse 1.2s infinite}
+#rplay{display:block;width:100%;margin-top:12px}
 </style>
 </head>
 <body>
@@ -277,6 +293,24 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
         <rect x="276" y="58" width="22" height="12" fill="#e0b24a"/><rect x="285" y="58" width="4" height="12" fill="#b3262e"/>
       </svg></div>
       <figure class="bast" style="--r:3deg"><span class="tape"></span><div class="ph" id="bast"></div><figcaption>Os bastidores da escolha deste cartão</figcaption></figure>
+      <section class="chap" id="signbox">
+        <div class="scard">
+          <svg class="sc-holly" viewBox="0 0 120 80" aria-hidden="true"><use href="#holly" width="120" height="80"/></svg>
+          <div class="sc-title">Feliz Natal</div>
+          <div class="sc-sub">para Johnny e família</div>
+          <input id="sname" maxlength="40" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome">
+          <textarea id="smsg" maxlength="120" rows="2" placeholder="Um recadinho (opcional)" aria-label="Recadinho"></textarea>
+          <div class="sc-padwrap"><canvas id="spad" aria-label="Quadro para assinar com o dedo"></canvas><span class="sc-hint" id="shint">Assine aqui com o dedo</span></div>
+        </div>
+        <div class="row"><button class="ghost" id="sclear">Limpar assinatura</button><button id="ssend">Enviar pro Johnny</button></div>
+        <p class="status" id="sstat" role="status"></p>
+      </section>
+      <section class="chap" id="recbox">
+        <div class="recui"><button id="rbtn">● Gravar recado</button><span id="rtime">0:00</span></div>
+        <audio id="rplay" controls hidden></audio>
+        <div class="row" id="rrow" hidden><button class="ghost" id="ragain">Gravar de novo</button><button id="rsend">Enviar pro Johnny</button></div>
+        <p class="status" id="rstat" role="status"></p>
+      </section>
       <div class="end"><button id="boom">Soltar os fogos ✨</button><br><button class="ghost replay" id="replay">Ver a abertura de novo</button></div>
       <p class="credit">Música: Christmas Village, Aaron Kenny</p>
     </article>
@@ -515,6 +549,89 @@ makeScratch($("famfoto"), "Raspe aqui", "uma surpresa da nossa família");
 makeScratch($("foto"), "Raspe aqui", "uma foto de vocês");
 makeScratch($("vwrap"), "Raspe aqui", "pra ver o nosso vídeo");
 
+/* ---- respostas: assinar o cartão e gravar um recado. A página não guarda nada: o arquivo vai pelo WhatsApp de quem responde ---- */
+const SALVAR_URL = ""; /* link /exec do Apps Script do Johnny (Google Drive); vazio = vai pelo WhatsApp */
+const TXT_ASS = "Oi, Johnny! Assinei seu cartão de Natal 🎄 Feliz Natal pra vocês!";
+const TXT_REC = "Oi, Johnny! Gravei um recado pra vocês 🎄 Feliz Natal!";
+async function sendFile(file, text, stat) {
+  stat.textContent = "Enviando...";
+  /* 1º caminho: salva direto na pasta do Johnny no Google Drive (um toque, sem escolher contato) */
+  if (SALVAR_URL) {
+    try {
+      const data = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(file); });
+      await fetch(SALVAR_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({name: file.name, type: file.type, data})});
+      stat.textContent = "Pronto, chegou pro Johnny! Obrigado pelo carinho."; return;
+    } catch (e) { stat.textContent = "Não deu pra enviar direto. Vamos pelo WhatsApp..."; }
+  }
+  /* 2º caminho: compartilhar pelo WhatsApp; 3º: baixar o arquivo */
+  try {
+    if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], text}); stat.textContent = "Pronto! Obrigado pelo carinho."; return; }
+  } catch (e) { if (e.name === "AbortError") { stat.textContent = ""; return; } }
+  try {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    stat.textContent = "O arquivo foi baixado. Agora é só mandar pro Johnny no WhatsApp.";
+  } catch (e) { stat.textContent = "Não deu pra enviar daqui. Abra o cartão no navegador do celular e tente de novo."; }
+}
+{
+  const pad = $("spad"), pg = pad.getContext("2d"); let signed = false, down = false, last = null;
+  const fit = () => { if (signed) return; const r = pad.getBoundingClientRect(); if (!r.width) return; const d = Math.min(devicePixelRatio || 1, 2);
+    pad.width = r.width * d; pad.height = r.height * d; pg.setTransform(d, 0, 0, d, 0, 0); pg.lineCap = pg.lineJoin = "round"; pg.lineWidth = 2.6; pg.strokeStyle = "#2a1a10"; };
+  new ResizeObserver(fit).observe(pad);
+  const pt = e => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  pad.addEventListener("pointerdown", e => { down = true; last = pt(e); try { pad.setPointerCapture(e.pointerId); } catch (x) {} });
+  pad.addEventListener("pointermove", e => { if (!down) return; e.preventDefault(); const p = pt(e); pg.beginPath(); pg.moveTo(last[0], last[1]); pg.lineTo(p[0], p[1]); pg.stroke(); last = p; if (!signed) { signed = true; $("shint").hidden = true; } });
+  const up = () => { down = false; }; pad.addEventListener("pointerup", up); pad.addEventListener("pointercancel", up);
+  $("sclear").addEventListener("click", () => { signed = false; $("shint").hidden = false; fit(); pg.clearRect(0, 0, pad.width, pad.height); $("sstat").textContent = ""; });
+  function wrap(g, t, x, y, maxW, lh) { const words = t.split(/\s+/); let line = ""; for (const w of words) { const test = line ? line + " " + w : w; if (g.measureText(test).width > maxW && line) { g.fillText(line, x, y); line = w; y += lh; } else line = test; } if (line) g.fillText(line, x, y); }
+  function renderCard() {
+    const c = document.createElement("canvas"); c.width = 1600; c.height = 1130; const g = c.getContext("2d");
+    g.fillStyle = "#f8f0dc"; g.fillRect(0, 0, 1600, 1130);
+    g.strokeStyle = "#b3262e"; g.lineWidth = 12; g.strokeRect(44, 44, 1512, 1042); g.strokeStyle = "#c9a24a"; g.lineWidth = 4; g.strokeRect(76, 76, 1448, 978);
+    g.fillStyle = "#2f6b3a"; [[-0.5, 740], [0.5, 860]].forEach(([a, x]) => { g.save(); g.translate(x, 170); g.rotate(a); g.beginPath(); g.ellipse(0, 0, 70, 26, 0, 0, 7); g.fill(); g.restore(); });
+    g.fillStyle = "#c0262d"; [[784, 160], [816, 160], [800, 134]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill(); });
+    g.textAlign = "center"; g.fillStyle = "#b3262e"; g.font = '150px "Pinyon Script", cursive'; g.fillText("Feliz Natal", 800, 360);
+    g.fillStyle = "#6e5a45"; g.font = 'italic 48px "IM Fell English", Georgia, serif'; g.fillText("para Johnny e família", 800, 440);
+    const msg = $("smsg").value.trim(); if (msg) { g.fillStyle = "#3a2a1c"; g.font = 'italic 46px "IM Fell English", Georgia, serif'; wrap(g, "“" + msg + "”", 800, 540, 1200, 60); }
+    const sw = 760, sh = sw * pad.height / pad.width; g.drawImage(pad, 800 - sw / 2, 660, sw, sh);
+    g.strokeStyle = "#8a6a4a"; g.lineWidth = 2; g.beginPath(); g.moveTo(420, 660 + sh); g.lineTo(1180, 660 + sh); g.stroke();
+    const name = $("sname").value.trim(); g.fillStyle = "#3a2a1c"; g.font = '44px "IM Fell English", Georgia, serif'; g.fillText((name ? "De " + name + " · " : "") + "Natal de 2026", 800, 660 + sh + 70);
+    return c;
+  }
+  async function jsPDFlib() { if (window.jspdf) return window.jspdf; await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); return window.jspdf; }
+  $("ssend").addEventListener("click", async () => {
+    const st = $("sstat"); if (!signed) { st.textContent = "Assine no quadro antes de enviar."; return; }
+    st.textContent = "Preparando o cartão..."; const c = renderCard();
+    const slug = $("sname").value.trim().normalize("NFD").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
+    const base = "cartao-de-natal-assinado" + (slug ? "-" + slug : "");
+    let file;
+    try { const {jsPDF} = await jsPDFlib(); const pdf = new jsPDF({orientation: "landscape", unit: "mm", format: "a5"}); pdf.addImage(c.toDataURL("image/jpeg", .92), "JPEG", 0, 0, 210, 148); file = new File([pdf.output("blob")], base + ".pdf", {type: "application/pdf"}); }
+    catch (e) { const b = await new Promise(r => c.toBlob(r, "image/png")); file = new File([b], base + ".png", {type: "image/png"}); }
+    sendFile(file, TXT_ASS, st);
+  });
+}
+{
+  let rec = null, chunks = [], blob = null, tick = 0, t0 = 0, stream = null;
+  const btn = $("rbtn"), st = $("rstat"), fmt2 = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  async function startRec() {
+    if (!navigator.mediaDevices || !window.MediaRecorder) { st.textContent = "Este navegador não deixa gravar aqui. Dá pra mandar um áudio direto pelo WhatsApp."; return; }
+    try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (e) { st.textContent = "Não consegui usar o microfone. Libere o microfone para esta página e tente de novo."; return; }
+    const type = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"].find(t => MediaRecorder.isTypeSupported(t)) || "";
+    rec = new MediaRecorder(stream, type ? {mimeType: type} : {}); chunks = [];
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => { clearInterval(tick); stream.getTracks().forEach(t => t.stop()); duckMusic(false);
+      blob = new Blob(chunks, {type: rec.mimeType || type || "audio/webm"}); $("rplay").src = URL.createObjectURL(blob); $("rplay").hidden = false; $("rrow").hidden = false;
+      btn.textContent = "● Gravar recado"; btn.classList.remove("on"); st.textContent = "Ouça antes de enviar, se quiser."; };
+    duckMusic(true); rec.start(); t0 = Date.now(); btn.textContent = "■ Parar"; btn.classList.add("on"); st.textContent = "Gravando... fale à vontade.";
+    $("rplay").hidden = true; $("rrow").hidden = true;
+    tick = setInterval(() => { const s = (Date.now() - t0) / 1000; $("rtime").textContent = fmt2(s); if (s >= 90) rec.stop(); }, 250);
+  }
+  btn.addEventListener("click", () => { if (rec && rec.state === "recording") rec.stop(); else startRec(); });
+  $("ragain").addEventListener("click", startRec);
+  $("rplay").addEventListener("play", () => duckMusic(true)); $("rplay").addEventListener("pause", () => duckMusic(false));
+  $("rsend").addEventListener("click", () => { if (!blob) return; const ext = blob.type.includes("mp4") ? "m4a" : blob.type.includes("ogg") ? "ogg" : "webm";
+    sendFile(new File([blob], "recado-de-natal." + ext, {type: blob.type}), TXT_REC, st); });
+}
+
 /* ---- a história do cartão: cada parte aparece na ordem, conforme a pessoa rola ---- */
 {
   const card = document.querySelector(".card"), endEl = card.querySelector(".end");
@@ -532,7 +649,9 @@ makeScratch($("vwrap"), "Raspe aqui", "pra ver o nosso vídeo");
     [card.querySelector(".postais"), "Do baú de Natal, dois postais antigos"],
     card.querySelector(".toys"),
     [card.querySelector(".bast"), "E, pra fechar, os bastidores deste cartão"],
-    [sign, MENSAGEM[MENSAGEM.length - 1]]
+    [sign, MENSAGEM[MENSAGEM.length - 1]],
+    [$("signbox"), "Agora é a sua vez: assine o cartão também"],
+    [$("recbox"), "E, se quiser, deixa um recado de voz pra gente"]
   ];
   for (const it of seq) {
     const [el, t] = Array.isArray(it) ? it : [it, null]; if (!el) continue;
