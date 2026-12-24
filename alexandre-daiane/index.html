@@ -94,6 +94,7 @@ figcaption{font:400 22px/1.2 "Great Vibes",cursive;text-align:center;padding:8px
 .vbtn{flex:none;margin-left:auto;background:var(--gold);color:#1a1206;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px}
 .ph canvas.scratch{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:auto;touch-action:none;cursor:grab;transition:opacity .6s;border-radius:3px}
 .ph canvas.scratch:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.credit{font-size:13px;color:var(--soft);text-align:center;margin:16px 0 0;opacity:.8}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -142,6 +143,7 @@ figcaption{font:400 22px/1.2 "Great Vibes",cursive;text-align:center;padding:8px
         <video id="vid" controls playsinline preload="metadata"></video>
       </div>
       <div class="end"><button id="boom">Soltar os fogos ✨</button></div>
+      <p class="credit">Música: Christmas Village, Aaron Kenny</p>
     </article>
   </section>
 </main>
@@ -267,36 +269,12 @@ function tick() { fx.clearRect(0, 0, W, H);
 $("boom").addEventListener("click", () => { chime(); for (let i = 0; i < 6; i++) setTimeout(firework, i * 380); storm(80); });
 
 
-/* ---- música de fundo: Noite Feliz (Franz Gruber, 1818, domínio público), tocada no próprio navegador ---- */
-const MUSICA = true;
-const SONG = [[67,3],[69,1],[67,2],[64,6],[67,3],[69,1],[67,2],[64,6],[74,4],[74,2],[71,6],[72,4],[72,2],[67,6],
-  [69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],[69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],
-  [74,4],[74,2],[77,3],[74,1],[71,2],[72,6],[76,6],[72,3],[67,1],[64,2],[67,3],[65,1],[62,2],[60,12]];
-const BASS = [48,48,48,48,43,43,48,48,41,41,48,48,41,41,48,48,43,43,48,48,48,43,48,48];
-const E8 = .3, LOOP = (24 + 2) * 6 * E8;
-const hz = m => 440 * 2 ** ((m - 69) / 12);
-const music = {ctx: null, g: null, on: true, duck: false, t0: 0, next: 0, timer: 0};
-function tone(c, out, f, t, d, vol, type) {
-  const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-  o.connect(g).connect(out); o.start(t); o.stop(t + d + .05);
-}
-function scheduleLoop(start) {
-  const c = music.ctx, out = music.g; let t = start;
-  for (const [m, n] of SONG) { tone(c, out, hz(m), t, n * E8 * 1.5 + .4, .5, "triangle"); tone(c, out, hz(m + 12), t, n * E8, .08, "sine"); t += n * E8; }
-  BASS.forEach((m, i) => tone(c, out, hz(m), start + i * 6 * E8, 6 * E8 + .3, .35, "sine"));
-}
-function level() { if (!music.g) return; const v = music.on ? .06 : 0;
-  music.g.gain.cancelScheduledValues(music.ctx.currentTime); music.g.gain.setTargetAtTime(v, music.ctx.currentTime, .25); }
-function startMusic() {
-  if (!MUSICA || music.ctx) return;
-  try { const C = window.AudioContext || window.webkitAudioContext; music.ctx = new C(); } catch (e) { return; }
-  music.g = music.ctx.createGain(); music.g.gain.value = 0; music.g.connect(music.ctx.destination); level();
-  music.next = music.ctx.currentTime + .3;
-  const tick = () => { while (music.next < music.ctx.currentTime + 2) { scheduleLoop(music.next); music.next += LOOP; } };
-  tick(); music.timer = setInterval(tick, 1000);
-}
-function duckMusic(on) { music.duck = on; if (music.ctx) { if (on) music.ctx.suspend(); else music.ctx.resume(); } }
+/* ---- música de fundo: Christmas Village, de Aaron Kenny (arquivo já com volume baixo) ---- */
+const MUSICA = "musica.mp3";
+const music = {el: null, on: true, duck: false};
+function level() { const el = music.el; if (!el) return; if (music.on && !music.duck) el.play().catch(() => {}); else el.pause(); }
+function startMusic() { if (!MUSICA || music.el) return; music.el = new Audio(MUSICA); music.el.loop = true; music.el.preload = "auto"; level(); }
+function duckMusic(on) { music.duck = on; level(); }
 for (const ev of ["click", "touchend"]) addEventListener(ev, startMusic, {once: true, capture: true});
 const mute = $("mute");
 if (!MUSICA) mute.hidden = true;
