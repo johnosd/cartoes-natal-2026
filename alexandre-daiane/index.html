@@ -185,7 +185,7 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
 .scard input,.scard textarea{display:block;width:100%;font:16px "IM Fell English",Georgia,serif;color:var(--ink);background:transparent;border:0;border-bottom:1px dotted #8a6a4a;padding:8px 4px;margin:4px 0;resize:none;text-align:center}
 .scard input:focus,.scard textarea:focus{outline:2px solid var(--acc);outline-offset:2px}
 .sc-padwrap{position:relative;margin-top:12px;height:150px;border:1px dashed #b89a6c;border-radius:4px;background:linear-gradient(transparent 108px,#cdb68c 108px 109px,transparent 109px)}
-#spad{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#spad{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:none;cursor:crosshair;z-index:1}
 .sc-hint{position:absolute;left:0;right:0;bottom:8px;font:italic 15px "IM Fell English",Georgia,serif;color:#a08a6a;pointer-events:none}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .status{text-align:center;font:italic 16px "IM Fell English",Georgia,serif;color:var(--soft);min-height:1.4em;margin:8px 0 0}
