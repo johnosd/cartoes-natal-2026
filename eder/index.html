@@ -125,15 +125,44 @@ figcaption{font-family:"Pinyon Script",cursive;font-size:24px;color:var(--ink)}
 .postmark{position:absolute;top:14px;left:14px;width:76px;height:76px;border:2px solid rgba(60,40,30,.45);border-radius:50%;display:grid;place-items:center;text-align:center;font:13px/1.15 "IM Fell English",serif;color:rgba(60,40,30,.55);transform:rotate(-14deg);pointer-events:none}
 .bast{position:relative;width:min(70%,260px);margin:26px auto 8px}.bast .ph{aspect-ratio:498/700}
 .tape{position:absolute;top:-11px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-4deg);background:rgba(238,222,176,.8);z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+
+/* ===== decoração de cartão-postal antigo ===== */
+body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23c9a24a' opacity='.45'%3E%3Cpath d='M20 10l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Cpath d='M95 40l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z'/%3E%3Cpath d='M55 100l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Ccircle cx='120' cy='110' r='1.6'/%3E%3Ccircle cx='70' cy='20' r='1.3'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 50% 35%,#ead9b6 0%,#d7be93 60%,#b6976a 100%) fixed}
+.card{padding-top:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23c9a24a' opacity='.45'%3E%3Cpath d='M20 10l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Cpath d='M95 40l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z'/%3E%3Cpath d='M55 100l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Ccircle cx='120' cy='110' r='1.6'/%3E%3Ccircle cx='70' cy='20' r='1.3'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--paper)}
+.card::after{content:"";position:absolute;inset:14px;border:3px double #c9a24a;border-radius:2px;pointer-events:none}
+.garland{position:absolute;top:-16px;left:-16px;width:calc(100% + 32px);height:62px;z-index:3;pointer-events:none;overflow:visible}
+.cbells{position:absolute;top:-34px;left:-24px;width:118px;height:100px;z-index:4;transform:rotate(-10deg);pointer-events:none}
+.stamp{z-index:5}
+.holly{position:absolute;width:96px;height:64px;z-index:3;pointer-events:none}
+.holly.bl{bottom:-18px;left:-20px;transform:rotate(20deg)}.holly.br{bottom:-18px;right:-20px;transform:scaleX(-1) rotate(20deg)}
+.ibells{display:block;width:140px;height:119px;margin:0 auto 4px}
+.card h2{line-height:1;margin:2px 0 0}
+.card h2 .fn{display:block;font-family:"Pinyon Script",cursive;font-size:clamp(60px,17vw,88px);color:#b3262e;text-shadow:2px 2px 0 #fffaf0,4px 4px 0 #c9a24a}
+.card h2 .who{display:block;font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:clamp(22px,6.2vw,30px);color:var(--ink);margin-top:10px;line-height:1.2}
+.flour{display:block;width:min(70%,260px);height:34px;margin:6px auto 16px}
+.tree{margin:4px 0 0}.tree .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.3s infinite alternate}
+.tree .fl:nth-of-type(2n){animation-delay:.4s}
+@keyframes flick{from{opacity:.75;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
+.toys svg{display:block;width:100%;max-width:420px;height:auto;margin:20px auto 0}
+.postais{display:flex;justify-content:center;gap:14px;margin:22px 0 10px}.postais img{width:44%;max-width:180px;height:auto;border:6px solid #fffaf0;border-radius:2px;box-shadow:0 8px 18px rgba(60,35,15,.35);transform:rotate(-5deg)}.postais img+img{transform:rotate(4deg) translateY(8px)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#8a5a12"/><stop offset=".35" stop-color="#f3d27a"/><stop offset=".6" stop-color="#d4a23c"/><stop offset="1" stop-color="#7a4d0e"/></linearGradient>
+<symbol id="leaf" viewBox="0 0 60 30"><path d="M2 15 Q8 9 12 4 Q15 9 20 8 Q22 3 28 2 Q30 8 36 8 Q40 3 46 4 Q48 10 58 15 Q48 20 46 26 Q40 27 36 22 Q30 22 28 28 Q22 27 20 22 Q15 21 12 26 Q8 21 2 15Z" fill="#2f6b3a" stroke="#1b4426" stroke-width="1.2"/><path d="M5 15 H55" stroke="#7fae6e" stroke-width="1.2"/></symbol>
+<symbol id="holly" viewBox="0 0 120 80"><use href="#leaf" x="0" y="20" width="62" height="31" transform="rotate(-25 31 35)"/><use href="#leaf" x="58" y="20" width="62" height="31" transform="rotate(25 89 35)"/><use href="#leaf" x="30" y="38" width="60" height="30" transform="rotate(75 60 53)"/><g fill="#c0262d" stroke="#7a1218" stroke-width="1.2"><circle cx="53" cy="38" r="9"/><circle cx="68" cy="40" r="9"/><circle cx="61" cy="27" r="9"/></g><g fill="#fff" opacity=".7"><circle cx="50" cy="35" r="2.4"/><circle cx="65" cy="37" r="2.4"/><circle cx="58" cy="24" r="2.4"/></g></symbol>
+<symbol id="bell" viewBox="-40 -46 80 88"><path d="M0 -42 C-20 -42 -27 -22 -27 0 C-27 12 -32 18 -38 24 L38 24 C32 18 27 12 27 0 C27 -22 20 -42 0 -42Z" fill="url(#gGold)" stroke="#6b420c" stroke-width="2"/><rect x="-40" y="22" width="80" height="7" rx="3.5" fill="url(#gGold)" stroke="#6b420c" stroke-width="1.5"/><circle cx="0" cy="34" r="7" fill="#c99a33" stroke="#6b420c" stroke-width="1.5"/><path d="M-14 -26 Q-18 -6 -16 14" stroke="#fff6d0" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/></symbol>
+<symbol id="bells" viewBox="0 0 200 170"><use href="#holly" x="30" y="0" width="140" height="94"/><use href="#bell" x="18" y="52" width="90" height="100" transform="rotate(-14 63 102)"/><use href="#bell" x="92" y="52" width="90" height="100" transform="rotate(14 137 102)"/><g fill="#b3262e" stroke="#6e0f16" stroke-width="2" stroke-linejoin="round"><path d="M100 52 C70 28 50 44 64 60 C74 72 92 62 100 54Z"/><path d="M100 52 C130 28 150 44 136 60 C126 72 108 62 100 54Z"/><path d="M96 56 L80 98 L90 93 L95 102 Z"/><path d="M104 56 L120 98 L110 93 L105 102 Z"/><circle cx="100" cy="54" r="9"/></g></symbol>
+<symbol id="flourish" viewBox="0 0 300 40"><path d="M14 22 C60 4 100 38 150 20 C200 2 240 38 286 18" fill="none" stroke="#c9a24a" stroke-width="2.5" stroke-linecap="round"/><path d="M150 20 c-12 -14 12 -20 7 -6 M150 20 c12 14 -12 20 -7 6" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="12" cy="22" r="3.5" fill="#c9a24a"/><circle cx="288" cy="18" r="3.5" fill="#c9a24a"/></symbol>
+</defs></svg>
 <canvas id="snow"></canvas>
 <button class="mute" id="mute" aria-label="Desligar música" aria-pressed="false">♪</button>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="hills" aria-hidden="true"></div>
 <main>
   <section class="stage" id="s1">
+    <svg class="ibells" viewBox="0 0 200 170" aria-hidden="true"><use href="#bells" width="200" height="170"/></svg>
     <h1 id="hi">Ei, você!</h1>
     <p class="lead">Tenho uma surpresa de Natal pra vocês. Mas primeiro, façam nevar.</p>
     <div class="phone" aria-hidden="true">📱</div><br>
@@ -154,29 +183,57 @@ figcaption{font-family:"Pinyon Script",cursive;font-size:24px;color:var(--ink)}
   <section class="stage" id="s3" hidden>
     <article class="card">
       <div class="stamp" aria-hidden="true"><div><span>★</span>NATAL<b>2026</b></div></div>
-      <div class="postmark" aria-hidden="true">CORREIO<br>DO NATAL<br>24·12·2026</div>
-      <div class="tree" aria-hidden="true"><svg viewBox="0 0 160 190" width="170" height="200">
-        <polygon class="st" points="80,4 85,18 100,18 88,27 93,42 80,33 67,42 72,27 60,18 75,18"/>
-        <polygon fill="#1f6f50" points="80,30 115,80 45,80"/>
-        <polygon fill="#1a5f45" points="80,58 128,120 32,120"/>
-        <polygon fill="#164f3a" points="80,92 142,165 18,165"/>
-        <rect x="70" y="165" width="20" height="20" fill="#6b4226"/>
-        <path d="M58 70 Q80 82 104 68 M44 108 Q80 124 118 104 M30 152 Q80 170 132 148" stroke="#f6c560" stroke-width="2" fill="none" opacity=".7"/>
-        <g class="orn"></g>
+      <svg class="garland" viewBox="0 0 400 62" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+      <svg class="cbells" viewBox="0 0 200 170" aria-hidden="true"><use href="#bells" width="200" height="170"/></svg>
+      <svg class="holly bl" viewBox="0 0 120 80" aria-hidden="true"><use href="#holly" width="120" height="80"/></svg>
+      <svg class="holly br" viewBox="0 0 120 80" aria-hidden="true"><use href="#holly" width="120" height="80"/></svg>
+      <div class="tree" aria-hidden="true"><svg viewBox="0 0 160 200" width="170" height="212">
+        <polygon points="80,2 85,16 100,16 88,25 93,40 80,31 67,40 72,25 60,16 75,16" fill="url(#gGold)" stroke="#8a5a12" stroke-width="1"/>
+        <polygon fill="#2f6b3a" points="80,28 112,74 48,74"/><polygon fill="#285f33" points="80,52 124,112 36,112"/><polygon fill="#22532c" points="80,86 140,160 20,160"/>
+        <path d="M58 64 Q80 74 104 62 M46 100 Q80 114 116 98 M30 146 Q80 164 130 142" stroke="#f0cd6a" stroke-width="2.6" stroke-dasharray="0.1 5" stroke-linecap="round" fill="none"/>
+        <rect x="64" y="40" width="4" height="10" fill="#f6efd8" stroke="#bfae86" stroke-width=".6"/><ellipse class="fl" cx="66" cy="36.5" rx="2.2" ry="3.6" fill="#ffcf4a"/><rect x="92" y="42" width="4" height="10" fill="#f6efd8" stroke="#bfae86" stroke-width=".6"/><ellipse class="fl" cx="94" cy="38.5" rx="2.2" ry="3.6" fill="#ffcf4a"/><rect x="50" y="78" width="4" height="10" fill="#f6efd8" stroke="#bfae86" stroke-width=".6"/><ellipse class="fl" cx="52" cy="74.5" rx="2.2" ry="3.6" fill="#ffcf4a"/><rect x="106" y="80" width="4" height="10" fill="#f6efd8" stroke="#bfae86" stroke-width=".6"/><ellipse class="fl" cx="108" cy="76.5" rx="2.2" ry="3.6" fill="#ffcf4a"/><rect x="36" y="116" width="4" height="10" fill="#f6efd8" stroke="#bfae86" stroke-width=".6"/><ellipse class="fl" cx="38" cy="112.5" rx="2.2" ry="3.6" fill="#ffcf4a"/><rect x="78" y="114" width="4" height="10" fill="#f6efd8" stroke="#bfae86" stroke-width=".6"/><ellipse class="fl" cx="80" cy="110.5" rx="2.2" ry="3.6" fill="#ffcf4a"/><rect x="120" y="118" width="4" height="10" fill="#f6efd8" stroke="#bfae86" stroke-width=".6"/><ellipse class="fl" cx="122" cy="114.5" rx="2.2" ry="3.6" fill="#ffcf4a"/><circle cx="72" cy="68" r="5" fill="#c0262d" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><circle cx="70.4" cy="66.2" r="1.4" fill="#fff" opacity=".75"/><circle cx="90" cy="64" r="5" fill="#e0b24a" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><circle cx="88.4" cy="62.2" r="1.4" fill="#fff" opacity=".75"/><circle cx="60" cy="102" r="5" fill="#3d6fa5" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><circle cx="58.4" cy="100.2" r="1.4" fill="#fff" opacity=".75"/><circle cx="98" cy="104" r="5" fill="#c0262d" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><circle cx="96.4" cy="102.2" r="1.4" fill="#fff" opacity=".75"/><circle cx="80" cy="94" r="5" fill="#e0b24a" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><circle cx="78.4" cy="92.2" r="1.4" fill="#fff" opacity=".75"/><circle cx="48" cy="140" r="5" fill="#e0b24a" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><circle cx="46.4" cy="138.2" r="1.4" fill="#fff" opacity=".75"/><circle cx="68" cy="150" r="5" fill="#c0262d" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><circle cx="66.4" cy="148.2" r="1.4" fill="#fff" opacity=".75"/><circle cx="98" cy="148" r="5" fill="#3d6fa5" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><circle cx="96.4" cy="146.2" r="1.4" fill="#fff" opacity=".75"/><circle cx="118" cy="140" r="5" fill="#c0262d" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><circle cx="116.4" cy="138.2" r="1.4" fill="#fff" opacity=".75"/>
+        <rect x="72" y="160" width="16" height="12" fill="#6b4226"/><rect x="62" y="170" width="36" height="22" rx="3" fill="#b3262e"/><rect x="62" y="176" width="36" height="4" fill="#e0b24a"/>
+        <rect x="18" y="172" width="30" height="20" fill="#2f6b3a"/><rect x="31" y="172" width="4" height="20" fill="#e0b24a"/><rect x="18" y="180" width="30" height="4" fill="#e0b24a"/>
+        <rect x="112" y="168" width="28" height="24" fill="#b3262e"/><rect x="124" y="168" width="4" height="24" fill="#e0b24a"/><rect x="112" y="178" width="28" height="4" fill="#e0b24a"/>
       </svg></div>
       <h2 id="title">Feliz Natal!</h2>
+      <svg class="flour" viewBox="0 0 300 40" aria-hidden="true"><use href="#flourish" width="300" height="40"/></svg>
       <div class="voice" id="voice">
         <button class="play" id="play" aria-label="Ouvir mensagem de voz"><span id="pi">▶</span></button>
         <div class="vt"><b>Uma mensagem de voz do Johnny</b><div class="wave" id="wave" aria-hidden="true"></div><small id="vs">Toquem pra ouvir</small></div>
         <audio id="aud" preload="metadata"></audio>
       </div>
       <div class="msg" id="msg"></div>
+      <div class="postais" aria-hidden="true"><img src="postal1.jpg" alt=""><img src="postal2.jpg" alt=""></div>
       <figure class="fam" style="--r:2deg"><div class="ph" id="famfoto"></div><figcaption>Com carinho, da nossa família</figcaption></figure>
       <figure class="one" style="--r:-2deg"><div class="ph" id="foto"></div><figcaption>Éder e Priscila</figcaption></figure>
       <div class="spot">
         <small>A nossa música</small>
         <iframe id="spot" title="Cedo ou Tarde, NX Zero, no Spotify" src="https://open.spotify.com/embed/track/4RzFPIpnYo7vf0kQI8Gdg1?utm_source=generator&amp;theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </div>
+      <div class="toys" aria-hidden="true"><svg viewBox="0 0 320 118">
+        <path d="M0 108 H320" stroke="#7a5a3a" stroke-width="3"/><g stroke="#7a5a3a" stroke-width="3"><path d="M158 104 v8"/><path d="M174 104 v8"/><path d="M190 104 v8"/><path d="M206 104 v8"/><path d="M222 104 v8"/><path d="M238 104 v8"/><path d="M254 104 v8"/><path d="M270 104 v8"/><path d="M286 104 v8"/><path d="M302 104 v8"/><path d="M318 104 v8"/></g>
+        <rect x="8" y="58" width="52" height="46" fill="#b3262e" stroke="#6e0f16"/><rect x="30" y="58" width="8" height="46" fill="#e0b24a"/><rect x="8" y="77" width="52" height="8" fill="#e0b24a"/>
+        <path d="M34 58 C18 40 14 56 30 58 M34 58 C50 40 54 56 38 58" fill="none" stroke="#e0b24a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="52" y="78" width="36" height="26" fill="#2f6b3a" stroke="#1b4426"/><rect x="67" y="78" width="6" height="26" fill="#f6efd8"/><rect x="52" y="88" width="36" height="6" fill="#f6efd8"/>
+        <g fill="#a86b3c" stroke="#6b4226" stroke-width="1.2">
+          <circle cx="106" cy="42" r="6"/><circle cx="130" cy="42" r="6"/><ellipse cx="118" cy="88" rx="19" ry="20"/><circle cx="118" cy="56" r="15"/>
+          <ellipse cx="99" cy="82" rx="6" ry="11" transform="rotate(25 99 82)"/><ellipse cx="137" cy="82" rx="6" ry="11" transform="rotate(-25 137 82)"/>
+          <circle cx="106" cy="104" r="7"/><circle cx="130" cy="104" r="7"/></g>
+        <g fill="#e8c9a0"><circle cx="106" cy="42" r="3"/><circle cx="130" cy="42" r="3"/><ellipse cx="118" cy="61" rx="7" ry="5"/><ellipse cx="118" cy="90" rx="10" ry="11"/></g>
+        <g fill="#2a1a10"><circle cx="112" cy="52" r="2"/><circle cx="124" cy="52" r="2"/><ellipse cx="118" cy="59" rx="2.6" ry="2"/></g>
+        <path d="M108 70 L118 74 L128 70 L128 78 L118 74 L108 78Z" fill="#b3262e"/>
+        <g opacity=".85" fill="#f6efd8" stroke="#cbbfa5"><circle cx="186" cy="34" r="6"/><circle cx="196" cy="24" r="8"/><circle cx="210" cy="14" r="10"/></g>
+        <rect x="176" y="40" width="12" height="20" fill="#2a1a10"/><rect x="173" y="38" width="18" height="5" fill="#2a1a10"/>
+        <rect x="166" y="60" width="54" height="30" rx="4" fill="#b3262e" stroke="#6e0f16"/><rect x="206" y="44" width="28" height="46" fill="#2f6b3a" stroke="#1b4426"/><rect x="211" y="50" width="18" height="14" fill="#f6efd8"/>
+        <rect x="200" y="40" width="40" height="6" fill="#2a1a10"/><path d="M166 90 L158 100 H170" fill="#2a1a10"/><circle cx="168" cy="72" r="5" fill="#e0b24a"/>
+        <g fill="#2a1a10"><circle cx="182" cy="96" r="10"/><circle cx="210" cy="96" r="10"/><circle cx="258" cy="98" r="8"/><circle cx="294" cy="98" r="8"/></g>
+        <g fill="#e0b24a"><circle cx="182" cy="96" r="3.5"/><circle cx="210" cy="96" r="3.5"/><circle cx="258" cy="98" r="3"/><circle cx="294" cy="98" r="3"/></g>
+        <path d="M234 88 H246" stroke="#2a1a10" stroke-width="3"/>
+        <rect x="246" y="70" width="60" height="22" rx="3" fill="#2f6b3a" stroke="#1b4426"/>
+        <rect x="252" y="54" width="18" height="16" fill="#b3262e"/><rect x="259" y="54" width="4" height="16" fill="#e0b24a"/>
+        <rect x="276" y="58" width="22" height="12" fill="#e0b24a"/><rect x="285" y="58" width="4" height="12" fill="#b3262e"/>
+      </svg></div>
       <figure class="bast" style="--r:3deg"><span class="tape"></span><div class="ph" id="bast"></div><figcaption>Os bastidores da escolha deste cartão</figcaption></figure>
       <div class="end"><button id="boom">Soltar os fogos ✨</button></div>
       <p class="credit">Música: Christmas Village, Aaron Kenny</p>
@@ -208,7 +265,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 $("hi").textContent = "Ei, " + NOME + "!";
-$("title").textContent = "Feliz Natal, " + NOME + "!";
+$("title").innerHTML = '<span class="fn">Feliz Natal</span><span class="who">' + esc(NOME) + "</span>";
 $("msg").innerHTML = MENSAGEM.map(p => "<p>" + esc(p) + "</p>").join("") + '<p class="sign">' + esc(DE) + "</p>";
 $("wave").innerHTML=Array.from({length:28},(_,i)=>'<i style="height:'+(25+((i*37)%70))+'%;animation-delay:'+((i*53)%90)/100+'s"></i>').join("");
 const aud=$("aud");
@@ -222,12 +279,26 @@ aud.addEventListener("timeupdate",()=>{if(aud.duration)$("vs").textContent=fmt(a
 aud.addEventListener("ended",()=>{$("vs").textContent="Toquem pra ouvir de novo"});
 $("foto").innerHTML=FOTO?'<img alt="Éder e Priscila" src="'+esc(FOTO)+'">':"<span><b>Foto</b>Éder e Priscila</span>";
 const ORN=[[70,62],[92,70],[56,100],[80,108],[104,98],[44,140],[66,150],[94,146],[118,138],[80,82],[110,124],[50,124]];
-document.querySelector(".orn").innerHTML=ORN.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+["#ff4d5e","#f6c560","#8fd3ff","#ffffff"][i%4]+'" style="color:'+["#ff4d5e","#f6c560","#8fd3ff","#ffffff"][i%4]+';animation-delay:'+(1+i*.18)+'s,'+(1+i*.18)+'s"/>').join("");
+(document.querySelector(".orn") || {}).innerHTML=ORN.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+["#ff4d5e","#f6c560","#8fd3ff","#ffffff"][i%4]+'" style="color:'+["#ff4d5e","#f6c560","#8fd3ff","#ffffff"][i%4]+';animation-delay:'+(1+i*.18)+'s,'+(1+i*.18)+'s"/>').join("");
 if(0)[].map((f, i) => '<figure style="--r:' + (i % 2 ? 2 : -2) + 'deg"><div class="ph">' +
   (f.src ? '<img alt="' + esc(f.legenda) + '" src="' + esc(f.src) + '">' : "<span><b>Foto " + (i + 1) + "</b>" + esc(f.dica) + "</span>") +
   "</div><figcaption>" + esc(f.legenda) + "</figcaption></figure>").join("");
 
 $("famfoto").innerHTML = FOTO_FAMILIA ? '<img alt="Família do Johnny" src="' + esc(FOTO_FAMILIA) + '">' : "<span><b>Foto</b>A família do Johnny</span>";
+
+/* ---- guirlanda com neve no topo do cartão ---- */
+{
+  const gs = document.querySelector(".garland"); if (gs) {
+    let h = ""; const yy = x => 12 + Math.sin(x / 400 * Math.PI) * 20;
+    for (let x = -4; x <= 404; x += 3) { const y = yy(x);
+      for (let k = 0; k < 4; k++) { const a = (k * 1.7 + x * .37) % 6.28, l = 8 + (x * 13 + k * 7) % 6;
+        h += '<line x1="' + x + '" y1="' + y.toFixed(1) + '" x2="' + (x + Math.cos(a) * l).toFixed(1) + '" y2="' + (y + Math.sin(a) * l * .8).toFixed(1) + '" stroke="' + (k % 2 ? "#2f6b3a" : "#3f7e48") + '"/>'; } }
+    let s = ""; for (let x = 6; x < 400; x += 13) s += '<circle cx="' + x + '" cy="' + (yy(x) - 5).toFixed(1) + '" r="' + (3 + (x % 3)) + '" fill="#fffaf0"/>';
+    let b = ""; for (let x = 30; x < 400; x += 44) b += '<circle cx="' + x + '" cy="' + (yy(x) + 3).toFixed(1) + '" r="3.6" fill="#c0262d"/><circle cx="' + (x + 6) + '" cy="' + (yy(x) + 5).toFixed(1) + '" r="3.6" fill="#c0262d"/>';
+    let o = ""; [70, 150, 250, 330].forEach((x, i) => { const y = yy(x); o += '<path d="M' + x + ' ' + y.toFixed(1) + ' v12" stroke="#8a5a12"/><circle cx="' + x + '" cy="' + (y + 18).toFixed(1) + '" r="6.5" fill="' + (i % 2 ? "url(#gGold)" : "#b3262e") + '" stroke="rgba(0,0,0,.25)"/>'; });
+    gs.innerHTML = '<g stroke-width="2" stroke-linecap="round">' + h + '</g>' + o + s + b;
+  }
+}
 
 /* ---- neve ---- */
 const sc = $("snow"), sx = sc.getContext("2d");
