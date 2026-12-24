@@ -149,6 +149,34 @@ body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 @keyframes flick{from{opacity:.75;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
 .toys svg{display:block;width:100%;max-width:420px;height:auto;margin:20px auto 0}
 .postais{display:flex;justify-content:center;gap:14px;margin:22px 0 10px}.postais img{width:44%;max-width:180px;height:auto;border:6px solid #fffaf0;border-radius:2px;box-shadow:0 8px 18px rgba(60,35,15,.35);transform:rotate(-5deg)}.postais img+img{transform:rotate(4deg) translateY(8px)}
+.intro{width:100%;max-width:520px;margin:0 auto 12px;border:6px solid #fffaf0;border-radius:4px;overflow:hidden;background:#000;box-shadow:0 14px 34px rgba(60,35,15,.4)}
+.intro video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid var(--acc);box-shadow:none;font-size:16px;padding:10px 18px;min-height:44px}
+.replay{margin-top:12px}
+.intro{transition:transform 1.3s ease-in,opacity .7s .7s;transform-origin:47% 62%}
+.intro.zoom{transform:scale(2.3);opacity:0}
+.envwrap{position:fixed;inset:0;z-index:30;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;background:rgba(28,16,8,.92);transition:opacity .6s,visibility 0s .6s}
+.envwrap.on{opacity:1;visibility:visible;transition:opacity .6s}
+.envwrap.grow{opacity:0;transition:opacity .9s}
+.env{position:relative;width:min(84vw,440px);aspect-ratio:1.55;transform:scale(.9);transition:transform 1s ease-out;margin-top:18vh}
+.envwrap.on .env{transform:scale(1)}
+.envwrap.grow .env{transform:scale(2.6);transition:transform .9s ease-in}
+.env .flap{position:absolute;left:0;right:0;top:-37%;height:38%;background:#e9d7ae;clip-path:polygon(0 100%,50% 0,100% 100%);z-index:1}
+.env .letter{position:absolute;left:8%;right:8%;top:4%;height:88%;z-index:2;background:repeating-linear-gradient(#fffaf0 0 22px,#e6d9bd 22px 23px);padding-top:5%;text-align:center;font:400 clamp(24px,7vw,36px)/1.1 "Pinyon Script",cursive;color:#b3262e;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform 1s cubic-bezier(.3,.8,.3,1)}
+.envwrap.open2 .letter{transform:translateY(-64%)}
+.env .front{position:absolute;inset:0;z-index:3;background:#f4e7c9;border:8px solid transparent;border-image:repeating-linear-gradient(45deg,#b3262e 0 9px,#f4e7c9 9px 15px,#2c5a8c 15px 24px,#f4e7c9 24px 30px) 8;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.ef-holly{position:absolute;left:5%;top:16%;width:36%;height:auto}
+.ef-stamp{position:absolute;right:6%;top:8%;width:15%;aspect-ratio:.85;background:#b3262e;outline:3px dotted #f4e7c9;outline-offset:-3px;display:grid;place-items:center;color:#e9c46a;font-size:clamp(14px,4vw,22px)}
+.ef-mark{position:absolute;right:20%;top:10%;width:20%;aspect-ratio:1;border:2px solid rgba(80,50,30,.5);border-radius:50%;display:grid;place-items:center;text-align:center;font:13px/1.1 "IM Fell English",serif;color:rgba(80,50,30,.65);transform:rotate(-12deg)}
+.ef-title{position:absolute;right:9%;top:40%;font:400 clamp(30px,9vw,48px)/.95 "Pinyon Script",cursive;color:#6b3e1e;text-align:right}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.msg.rv{transform:perspective(900px) rotateX(-65deg);transform-origin:50% 0;transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.msg.rv.in{transform:none}
+.ln{text-align:center;font:italic 19px/1.35 "IM Fell English",Georgia,serif;color:var(--acc);margin:30px 0 6px}
+.ln::before,.ln::after{content:"~";color:#c9a24a;margin:0 8px}
+.sign2{text-align:center;font:400 46px/1.1 "Pinyon Script",cursive;color:var(--acc);margin:4px 0 18px}
+@media(prefers-reduced-motion:reduce){.rv,.msg.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -172,6 +200,12 @@ body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     <div class="phone" aria-hidden="true">📱</div><br>
     <button id="go">Sacudir pra nevar</button>
     <p class="hint">Sacudam o celular ou toquem na tela pra chamar a neve.</p>
+  </section>
+
+  <section class="stage" id="sv" hidden>
+    <div class="intro" id="intro"><video id="introv" playsinline preload="auto" poster="abertura-capa.jpg" src="abertura.mp4"></video></div>
+    <p class="hint">Chegou uma carta pra vocês...</p>
+    <button class="ghost" id="skip">Pular a abertura ›</button>
   </section>
 
   <section class="stage" id="s2" hidden>
@@ -243,11 +277,23 @@ body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
         <rect x="276" y="58" width="22" height="12" fill="#e0b24a"/><rect x="285" y="58" width="4" height="12" fill="#b3262e"/>
       </svg></div>
       <figure class="bast" style="--r:3deg"><span class="tape"></span><div class="ph" id="bast"></div><figcaption>Os bastidores da escolha deste cartão</figcaption></figure>
-      <div class="end"><button id="boom">Soltar os fogos ✨</button></div>
+      <div class="end"><button id="boom">Soltar os fogos ✨</button><br><button class="ghost replay" id="replay">Ver a abertura de novo</button></div>
       <p class="credit">Música: Christmas Village, Aaron Kenny</p>
     </article>
   </section>
 </main>
+<div class="envwrap" id="envwrap" aria-hidden="true">
+  <div class="env">
+    <div class="flap"></div>
+    <div class="letter">Para vocês, com carinho</div>
+    <div class="front">
+      <svg class="ef-holly" viewBox="0 0 120 120"><use href="#holly" x="0" y="44" width="120" height="80"/><rect x="52" y="20" width="16" height="52" rx="2" fill="#f3e3b8" stroke="#b89a5c"/><path d="M60 4 C54 12 54 18 60 20 C66 18 66 12 60 4Z" fill="#ffcf4a"/></svg>
+      <div class="ef-stamp"><span>★</span></div>
+      <div class="ef-mark">NATAL<br>2026</div>
+      <div class="ef-title">Feliz<br>Natal</div>
+    </div>
+  </div>
+</div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -283,7 +329,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 $("hi").textContent = "Ei, " + NOME + "!";
 $("title").innerHTML = '<span class="fn">Feliz Natal</span><span class="who">' + esc(NOME) + "</span>";
-$("msg").innerHTML = MENSAGEM.map(p => "<p>" + esc(p) + "</p>").join("") + '<p class="sign">' + esc(DE) + "</p>";
+$("msg").innerHTML = MENSAGEM.slice(0, -1).map(p => "<p>" + esc(p) + "</p>").join("");
 if (0) $("gal").innerHTML = FOTOS.map((f, i) => '<figure style="--r:' + (i % 2 ? 2 : -2) + 'deg"><div class="ph">' +
   (f.src ? '<img alt="' + esc(f.legenda) + '" src="' + esc(f.src) + '">' : "<span><b>Foto " + (i + 1) + "</b>" + esc(f.dica) + "</span>") +
   "</div><figcaption>" + esc(f.legenda) + "</figcaption></figure>").join("");
@@ -338,21 +384,41 @@ const storm = n => { target = Math.min(target + n, 420); wind = (Math.random() -
 
 /* ---- etapas ---- */
 let stage = 1;
-const show = n => { stage = n; for (const k of [1, 2, 3]) $("s" + k).hidden = k !== n; };
+const show = n => { stage = n; for (const k of [1, 2, 3, "v"]) $("s" + k).hidden = k !== n; };
 
 let shakes = 0, last = 0;
 function onMotion(e) {
   const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return;
   const m = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
   const now = Date.now();
-  if (m > 30 && now - last > 250) { last = now; storm(60); if (stage === 1 && ++shakes >= 2) toGift(); }
+  if (m > 30 && now - last > 250) { last = now; storm(60); if (stage === 1 && ++shakes >= 2) playIntro(openCard); }
 }
-function toGift() { if (stage !== 1) return; storm(160); setTimeout(() => show(2), 700); }
+function toGift() { if (stage !== 1 && stage !== "v") return; storm(160); setTimeout(() => show(2), 700); }
 async function start() {
   try { if (typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission(); } catch (e) {}
   addEventListener("devicemotion", onMotion);
-  toGift();
+  playIntro(openCard);
 }
+/* ---- abertura em vídeo: depois do último quadro, a câmera entra no envelope e ele se abre no cartão ---- */
+let introDone = null;
+const openCard = () => { chime(); confetti(); show(3); };
+function intoCard(f) {
+  const w = $("envwrap"), iv = $("intro");
+  iv.classList.add("zoom");
+  setTimeout(() => w.classList.add("on"), 450);
+  setTimeout(() => w.classList.add("open2"), 1600);
+  setTimeout(() => { duckMusic(false); f(); w.classList.add("grow"); }, 2700);
+  setTimeout(() => { w.className = "envwrap"; iv.classList.remove("zoom"); }, 3700);
+}
+function playIntro(after) {
+  const v = $("introv"); show("v"); duckMusic(true); $("intro").classList.remove("zoom");
+  introDone = after;
+  v.onended = () => { if (!introDone) return; const f = introDone; introDone = null; intoCard(f); };
+  $("skip").onclick = () => { if (!introDone) return; const f = introDone; introDone = null; v.pause(); duckMusic(false); f(); };
+  try { v.currentTime = 0; } catch (e) {}
+  v.muted = false; v.play().catch(() => { v.muted = true; v.play().catch(() => $("skip").onclick()); });
+}
+$("replay").addEventListener("click", () => playIntro(() => show(3)));
 $("go").addEventListener("click", start);
 addEventListener("pointerdown", e => { if (!e.target.closest("button,.gal,.scratch")) storm(30); });
 
@@ -448,6 +514,34 @@ makeScratch($("voice"), "Raspe aqui", "pra ouvir a mensagem do Johnny");
 makeScratch($("famfoto"), "Raspe aqui", "uma surpresa da nossa família");
 makeScratch($("foto"), "Raspe aqui", "uma foto de vocês");
 makeScratch($("vwrap"), "Raspe aqui", "pra ver o nosso vídeo");
+
+/* ---- a história do cartão: cada parte aparece na ordem, conforme a pessoa rola ---- */
+{
+  const card = document.querySelector(".card"), endEl = card.querySelector(".end");
+  const vis = el => el && !el.hidden;
+  const line = t => { const p = document.createElement("p"); p.className = "ln"; p.textContent = t; return p; };
+  const fotoFig = $("foto") && $("foto").closest("figure"), music = card.querySelector(".spot") || card.querySelector(".song"), vbox = card.querySelector(".vidbox");
+  const sign = document.createElement("p"); sign.className = "sign2"; sign.textContent = DE;
+  const seq = [
+    $("msg"),
+    [card.querySelector(".fam"), "Antes de tudo, uma surpresa da nossa família"],
+    [fotoFig, "E aqui, vocês dois"],
+    [$("voice"), "Agora, dá o play: tem um recado meu"],
+    [vis(music) ? music : null, "E a música que lembra a gente"],
+    [vis(vbox) ? vbox : null, "E aquele dia em que a gente cantou junto"],
+    [card.querySelector(".postais"), "Do baú de Natal, dois postais antigos"],
+    card.querySelector(".toys"),
+    [card.querySelector(".bast"), "E, pra fechar, os bastidores deste cartão"],
+    [sign, MENSAGEM[MENSAGEM.length - 1]]
+  ];
+  for (const it of seq) {
+    const [el, t] = Array.isArray(it) ? it : [it, null]; if (!el) continue;
+    if (t) { const l = line(t); card.insertBefore(l, endEl); l.classList.add("rv"); }
+    card.insertBefore(el, endEl); el.classList.add("rv");
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .15});
+  card.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
 
 /* manter etapa se a página recarregar */
 const h = window.claude?.hot;
