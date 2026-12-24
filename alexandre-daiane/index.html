@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Feliz Natal, Alexandre e Daiane</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--sky1:#14060d;--sky2:#3a1022;--gold:#f6c560;--red:#d7263d;--pine:#1f6f50;--ink:#f4f1ea;--soft:#b9c7d6}
 *{box-sizing:border-box;min-width:0}
@@ -98,6 +98,37 @@ canvas.scratch:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .credit{font-size:13px;color:var(--soft);text-align:center;margin:16px 0 0;opacity:.8}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== estilo de cartão antigo ===== */
+:root{color-scheme:light;--acc:#2f5d3a;--grn:#9c2a22;--gold:var(--acc);--ink:#3a2a1c;--soft:#6e5a45;--paper:#f5ecd7}
+body{font-family:"IM Fell English",Georgia,serif;font-size:18px;color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 50% 35%,#ead9b6 0%,#d7be93 60%,#b6976a 100%) fixed}
+.lights,.hills{display:none}
+h1{font-family:"Pinyon Script",cursive;color:var(--acc);text-shadow:none;font-size:clamp(48px,13vw,78px)}
+.lead,.hint{color:var(--soft)}
+button{font-family:"IM Fell English",Georgia,serif;font-size:18px;font-weight:400;color:var(--paper);background:var(--acc);border:2px solid var(--paper);box-shadow:0 0 0 2px var(--acc),0 6px 16px rgba(60,30,10,.3)}
+.gift{border:0}
+.mute{color:var(--ink);background:rgba(245,236,215,.75);border:1px solid rgba(60,40,20,.4);box-shadow:none}
+.phone{filter:sepia(.5)}
+.card{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;border:2px solid var(--acc);border-radius:6px;padding:40px 22px 28px;margin:10px 8px;box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--grn),0 20px 44px rgba(60,35,15,.4)}
+.card::before{content:"";position:absolute;inset:8px;border:1px dashed var(--grn);border-radius:3px;pointer-events:none}
+.card h2{font-family:"Pinyon Script",cursive;color:var(--acc);font-size:clamp(42px,11vw,60px)}
+.msg p{font-weight:400;color:var(--ink)}
+.msg .sign{font-family:"Pinyon Script",cursive;color:var(--acc);font-size:36px}
+.voice{background:#efe3c8;border:1px solid var(--acc)}
+.vt b{color:var(--ink);font-weight:400;font-size:18px}.vt small{color:var(--soft)}
+.wave i{background:var(--acc)}
+.ph img{filter:sepia(.28) saturate(.9) contrast(1.04)}
+figure{background:#fffaf0}
+figcaption{font-family:"Pinyon Script",cursive;font-size:24px;color:var(--ink)}
+.vidbox{background:#efe3c8;border:1px solid var(--acc);box-shadow:none}
+.vh small,.spot small{color:var(--acc);font-family:"IM Fell English",serif;font-size:15px}.vh b{color:var(--ink);font-weight:400}
+.credit{color:var(--soft)}
+.stamp{position:absolute;top:-16px;right:-8px;width:70px;padding:5px;background:#fffaf0;transform:rotate(7deg);box-shadow:0 3px 8px rgba(60,35,15,.35);outline:3px dotted #fffaf0;outline-offset:2px;z-index:2}
+.stamp div{border:1px solid var(--acc);background:var(--grn);color:var(--paper);text-align:center;padding:6px 2px;font:13px/1.15 "IM Fell English",serif;letter-spacing:.04em}
+.stamp span{display:block;font-size:22px;color:#e9c46a}.stamp b{display:block;font-weight:400;font-size:15px}
+.postmark{position:absolute;top:14px;left:14px;width:76px;height:76px;border:2px solid rgba(60,40,30,.45);border-radius:50%;display:grid;place-items:center;text-align:center;font:13px/1.15 "IM Fell English",serif;color:rgba(60,40,30,.55);transform:rotate(-14deg);pointer-events:none}
+.bast{position:relative;width:min(70%,260px);margin:26px auto 8px}.bast .ph{aspect-ratio:498/700}
+.tape{position:absolute;top:-11px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-4deg);background:rgba(238,222,176,.8);z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.15)}
 </style>
 </head>
 <body>
@@ -126,6 +157,8 @@ canvas.scratch:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
   <section class="stage" id="s3" hidden>
     <article class="card">
+      <div class="stamp" aria-hidden="true"><div><span>★</span>NATAL<b>2026</b></div></div>
+      <div class="postmark" aria-hidden="true">CORREIO<br>DO NATAL<br>24·12·2026</div>
       <h2 id="title">Feliz Natal!</h2>
       <div class="voice" id="voice">
         <button class="play" id="play" aria-label="Ouvir mensagem de voz"><span id="pi">▶</span></button>
@@ -143,6 +176,7 @@ canvas.scratch:focus-visible{outline:3px solid #fff;outline-offset:2px}
         <div class="vh"><small>O nosso vídeo</small><b id="vidT"></b></div>
         <div class="vwrap" id="vwrap"><video id="vid" controls playsinline preload="metadata"></video></div>
       </div>
+      <figure class="bast" style="--r:3deg"><span class="tape"></span><div class="ph" id="bast"></div><figcaption>Os bastidores da escolha deste cartão</figcaption></figure>
       <div class="end"><button id="boom">Soltar os fogos ✨</button></div>
       <p class="credit">Música: Christmas Village, Aaron Kenny</p>
     </article>
@@ -326,6 +360,8 @@ function makeScratch(host, title, sub) {
   sc2.addEventListener("pointercancel", () => { down = false; });
   sc2.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); } });
 }
+$("bast").innerHTML = '<img alt="Duende sentado no vaso escolhendo o cartão de Natal no celular" src="bastidores.jpg">';
+makeScratch($("bast"), "Raspe aqui", "os bastidores deste cartão");
 makeScratch($("voice"), "Raspe aqui", "pra ouvir a mensagem do Johnny");
 makeScratch($("famfoto"), "Raspe aqui", "uma surpresa da nossa família");
 makeScratch($("foto"), "Raspe aqui", "uma foto de vocês");
