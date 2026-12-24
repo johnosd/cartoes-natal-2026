@@ -255,7 +255,7 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
       <svg class="flour" viewBox="0 0 300 40" aria-hidden="true"><use href="#flourish" width="300" height="40"/></svg>
       <div class="voice" id="voice">
         <button class="play" id="play" aria-label="Ouvir mensagem de voz"><span id="pi">▶</span></button>
-        <div class="vt"><b>Uma mensagem de voz do Johnny</b><div class="wave" id="wave" aria-hidden="true"></div><small id="vs">Toque pra ouvir</small></div>
+        <div class="vt"><b>Uma mensagem de voz da Fernanda</b><div class="wave" id="wave" aria-hidden="true"></div><small id="vs">Toque pra ouvir</small></div>
         <audio id="aud" preload="metadata"></audio>
       </div>
       <div class="msg" id="msg"></div>
@@ -294,7 +294,7 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
         <div class="scard">
           <svg class="sc-holly" viewBox="0 0 120 80" aria-hidden="true"><use href="#holly" width="120" height="80"/></svg>
           <div class="sc-title">Feliz Natal</div>
-          <div class="sc-sub">para Johnny e família</div>
+          <div class="sc-sub">para Fernanda</div>
           <textarea id="smsg" maxlength="120" rows="2" placeholder="Um recadinho (opcional)" aria-label="Recadinho"></textarea>
           <div class="sc-padwrap"><canvas id="spad" aria-label="Quadro para assinar com o dedo"></canvas><span class="sc-hint" id="shint">Assine aqui com o dedo</span></div>
         </div>
@@ -334,13 +334,13 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
 const NOME = "Daiane";
 /* foto: nome do arquivo ao lado da página (ex.: "foto.jpg"); vazio = espaço reservado */
 const FOTO = "foto.jpg";
-const DE = "Johnny e família";
+const DE = "Fernanda";
 /* foto da família do Johnny: nome do arquivo ao lado da página (ex.: "familia.jpg"); vazio = espaço reservado */
-const FOTO_FAMILIA = "familia-natal.jpg";
+const FOTO_FAMILIA = ""; /* cartão da Fernanda: sem a foto da família do Johnny */
 /* mensagem de voz: nome do arquivo ao lado da página (ex.: "voz.mp3"); vazio = em breve */
 const AUDIO = "voz.mp3";
 const MENSAGEM = [
-  "Daiane, que bom ter você por perto este ano. Obrigado pela amizade, pelas risadas e pelos dias de sol.",
+  "Daiane, que bom ter você por perto este ano. Obrigada pela amizade, pelas risadas e pelos dias de sol.",
   "Que o seu Natal seja leve e cheio de gente querida, e que 2027 traga muitos outros dias como o dessa foto.",
   "Um abraço apertado,"
 ];
@@ -370,7 +370,7 @@ if(0)[].map((f, i) => '<figure style="--r:' + (i % 2 ? 2 : -2) + 'deg"><div clas
   (f.src ? '<img alt="' + esc(f.legenda) + '" src="' + esc(f.src) + '">' : "<span><b>Foto " + (i + 1) + "</b>" + esc(f.dica) + "</span>") +
   "</div><figcaption>" + esc(f.legenda) + "</figcaption></figure>").join("");
 
-$("famfoto").innerHTML = FOTO_FAMILIA ? '<img alt="Família do Johnny" src="' + esc(FOTO_FAMILIA) + '">' : "<span><b>Foto</b>A família do Johnny</span>";
+$("famfoto").innerHTML = FOTO_FAMILIA ? '<img alt="Família" src="' + esc(FOTO_FAMILIA) + '">' : ""; if (!FOTO_FAMILIA) $("famfoto").closest("figure").hidden = true;
 
 /* ---- guirlanda com neve no topo do cartão ---- */
 {
@@ -526,16 +526,16 @@ function makeScratch(host, title, sub) {
 }
 $("bast").innerHTML = '<img alt="Duende sentado no vaso escolhendo o cartão de Natal no celular" src="bastidores.jpg">';
 makeScratch($("bast"), "Raspe aqui", "os bastidores deste cartão");
-makeScratch($("voice"), "Raspe aqui", "pra ouvir a mensagem do Johnny");
+makeScratch($("voice"), "Raspe aqui", "pra ouvir a mensagem da Fernanda");
 makeScratch($("famfoto"), "Raspe aqui", "uma surpresa da nossa família");
 makeScratch($("foto"), "Raspe aqui", "um dia de sol");
 makeScratch($("vwrap"), "Raspe aqui", "pra ver o nosso vídeo");
 
 /* ---- respostas: assinar o cartão e gravar um recado. A página não guarda nada: o arquivo vai pelo WhatsApp de quem responde ---- */
 const SALVAR_URL = "https://script.google.com/macros/s/AKfycbwhSzdBInlcoztw2Su9exFUF-0G9tw80XIaDo7H9DKBrB2oWtm481silIJh9r7cb8XwAA/exec"; /* link /exec do Apps Script do Johnny (Google Drive); vazio = vai pelo WhatsApp */
-const TXT_ASS = "Oi, Johnny! Assinei seu cartão de Natal 🎄 Feliz Natal pra vocês!";
-const TXT_REC = "Oi, Johnny! Gravei um recado pra vocês 🎄 Feliz Natal!";
-const TXT_BOTH = "Oi, Johnny! Assinei seu cartão e gravei um recado pra vocês 🎄 Feliz Natal!";
+const TXT_ASS = "Oi, Fernanda! Assinei seu cartão de Natal 🎄 Feliz Natal pra você!";
+const TXT_REC = "Oi, Fernanda! Gravei um recado pra você 🎄 Feliz Natal!";
+const TXT_BOTH = "Oi, Fernanda! Assinei seu cartão e gravei um recado pra você 🎄 Feliz Natal!";
 async function sendAll(zap) {
   const stat = $("sendstat");
   stat.textContent = "Preparando...";
@@ -550,18 +550,18 @@ async function sendAll(zap) {
         const data = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(file); });
         await fetch(SALVAR_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({name: file.name, type: file.type, data})});
       }
-      stat.textContent = "Pronto, chegou pro Johnny! Obrigado pelo carinho."; return;
+      stat.textContent = "Pronto, enviado! Obrigada pelo carinho."; return;
     } catch (e) { stat.textContent = "Não deu pra enviar direto. Vamos pelo WhatsApp..."; }
   }
   /* Enviar pelo WhatsApp: abre o compartilhar do celular com os arquivos */
   let left = files;
   try {
-    if (navigator.canShare && navigator.canShare({files})) { await navigator.share({files, text}); stat.textContent = "Pronto! Obrigado pelo carinho."; return; }
-    if (navigator.canShare && navigator.canShare({files: [files[0]]})) { await navigator.share({files: [files[0]], text}); left = files.slice(1); if (!left.length) { stat.textContent = "Pronto! Obrigado pelo carinho."; return; } }
+    if (navigator.canShare && navigator.canShare({files})) { await navigator.share({files, text}); stat.textContent = "Pronto! Obrigada pelo carinho."; return; }
+    if (navigator.canShare && navigator.canShare({files: [files[0]]})) { await navigator.share({files: [files[0]], text}); left = files.slice(1); if (!left.length) { stat.textContent = "Pronto! Obrigada pelo carinho."; return; } }
   } catch (e) { if (e.name === "AbortError") { stat.textContent = ""; return; } }
   try {
     for (const file of left) { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); }
-    stat.textContent = (left.length < files.length ? "O recado foi baixado. " : "Os arquivos foram baixados. ") + "Agora é só mandar pro Johnny no WhatsApp.";
+    stat.textContent = (left.length < files.length ? "O recado foi baixado. " : "Os arquivos foram baixados. ") + "Agora é só mandar pra Fernanda no WhatsApp.";
   } catch (e) { stat.textContent = "Não deu pra enviar daqui. Abra o cartão no navegador do celular e tente de novo."; }
 }
 let getSignFile = async () => null, getRecFile = () => null;
@@ -584,7 +584,7 @@ const fname = kind => "Daiane_" + kind; /* o Drive põe a data e a hora na frent
     g.fillStyle = "#2f6b3a"; [[-0.5, 740], [0.5, 860]].forEach(([a, x]) => { g.save(); g.translate(x, 170); g.rotate(a); g.beginPath(); g.ellipse(0, 0, 70, 26, 0, 0, 7); g.fill(); g.restore(); });
     g.fillStyle = "#c0262d"; [[784, 160], [816, 160], [800, 134]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill(); });
     g.textAlign = "center"; g.fillStyle = "#b3262e"; g.font = '150px "Pinyon Script", cursive'; g.fillText("Feliz Natal", 800, 360);
-    g.fillStyle = "#6e5a45"; g.font = 'italic 48px "IM Fell English", Georgia, serif'; g.fillText("para Johnny e família", 800, 440);
+    g.fillStyle = "#6e5a45"; g.font = 'italic 48px "IM Fell English", Georgia, serif'; g.fillText("para Fernanda", 800, 440);
     const msg = $("smsg").value.trim(); if (msg) { g.fillStyle = "#3a2a1c"; g.font = 'italic 46px "IM Fell English", Georgia, serif'; wrap(g, "“" + msg + "”", 800, 540, 1200, 60); }
     const sw = 760, sh = sw * pad.height / pad.width; g.drawImage(pad, 800 - sw / 2, 660, sw, sh);
     g.strokeStyle = "#8a6a4a"; g.lineWidth = 2; g.beginPath(); g.moveTo(420, 660 + sh); g.lineTo(1180, 660 + sh); g.stroke();
@@ -637,7 +637,7 @@ const fname = kind => "Daiane_" + kind; /* o Drive põe a data e a hora na frent
   const sign = document.createElement("p"); sign.className = "sign2"; sign.textContent = DE;
   const seq = [
     $("msg"),
-    [card.querySelector(".fam"), "Antes de tudo, uma surpresa da nossa família"],
+    [vis(card.querySelector(".fam")) ? card.querySelector(".fam") : null, "Antes de tudo, uma surpresa da nossa família"],
     [fotoFig, "E aqui, aquele dia de sol"],
     [$("voice"), "Agora, dá o play: tem um recado meu"],
     [vis(music) ? music : null, "E a música que lembra a gente"],
