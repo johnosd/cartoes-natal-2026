@@ -342,7 +342,16 @@ button.ghost{color:var(--acc);background:rgba(255,250,240,.65);border:1px solid 
 <script>
 {
 /* ======= EDITE AQUI ======= */
-const NOME = "você";
+/* Nome no link: .../cartao/?Ana ou .../cartao/?Ana-Paula (hífen vira espaço). Também aceita ?para=Ana. */
+const PARA = (() => {
+  const q = location.search.slice(1); if (!q) return "";
+  let v = new URLSearchParams(q).get("para");
+  if (v === null) { const first = q.split("&")[0]; if (/^capa$/i.test(first) || first.includes("=")) return ""; v = first; try { v = decodeURIComponent(v.replace(/\+/g, " ")); } catch (e) { return ""; } }
+  v = v.replace(/[-_.+]+/g, " ").replace(/[^\p{L}\p{M}' ]/gu, "").replace(/\s+/g, " ").trim().slice(0, 30);
+  const mini = ["da", "de", "do", "das", "dos", "e"];
+  return v.split(" ").map((w, i) => (i && mini.includes(w.toLowerCase())) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+})();
+const NOME = PARA || "você";
 /* foto: nome do arquivo ao lado da página (ex.: "foto.jpg"); vazio = espaço reservado */
 const FOTO = ""; /* cartão geral: sem foto de uma pessoa */
 const DE = "Johnny e família";
@@ -362,7 +371,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 $("hi").textContent = "Ei, " + NOME + "!";
-$("title").innerHTML = '<span class="fn">Feliz Natal</span><span class="who">pra você</span>';
+$("title").innerHTML = '<span class="fn">Feliz Natal</span><span class="who">' + (PARA ? esc(PARA) : "pra você") + '</span>';
+if (PARA) { document.title = "Feliz Natal, " + PARA; $("sname").value = PARA; }
 $("msg").innerHTML = MENSAGEM.slice(0, -1).map(p => "<p>" + esc(p) + "</p>").join("");
 $("wave").innerHTML=Array.from({length:28},(_,i)=>'<i style="height:'+(25+((i*37)%70))+'%;animation-delay:'+((i*53)%90)/100+'s"></i>').join("");
 const aud=$("aud");
